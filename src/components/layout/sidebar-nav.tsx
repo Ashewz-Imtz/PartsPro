@@ -19,6 +19,7 @@ import {
   Users,
   Settings,
   Car,
+  Contact,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -27,6 +28,7 @@ import { Badge } from "@/components/ui/badge";
 const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/leads", label: "Leads", icon: Briefcase, badge: "24" },
+  { href: "/customers", label: "Customers", icon: Contact },
   { href: "/quotations", label: "Quotations", icon: FileText },
   { href: "/orders", label: "Sales Orders", icon: ShoppingCart },
   { href: "/invoices", label: "Invoices", icon: Receipt },
