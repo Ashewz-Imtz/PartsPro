@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -9,6 +10,9 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -21,24 +25,42 @@ import {
   Car,
   Contact,
   Warehouse,
+  ChevronDown,
+  DollarSign,
+  FileBarChart,
+  StickyNote,
+  CreditCard,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import { useState } from 'react';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/leads', label: 'Leads', icon: Briefcase, badge: '24' },
   { href: '/customers', label: 'Customers', icon: Contact },
-  { href: '/quotations', label: 'Quotations', icon: FileText },
-  { href: '/orders', label: 'Sales Orders', icon: ShoppingCart },
   { href: '/inventory', label: 'Inventory', icon: Warehouse },
-  { href: '/invoices', label: 'Invoices', icon: Receipt },
   { href: '/team', label: 'Team', icon: Users },
+];
+
+const salesNavItems = [
+    { href: '/leads', label: 'Leads', icon: Briefcase, badge: '24' },
+    { href: '/quotations', label: 'Quotations', icon: FileText },
+    { href: '/orders', label: 'Sales Orders', icon: ShoppingCart },
+    { href: '/invoices', label: 'Invoices', icon: Receipt },
+    { href: '/settings', label: 'Invoice Settings', icon: Settings },
+    { href: '/estimate', label: 'Estimate', icon: StickyNote },
+    { href: '/credit-note', label: 'Credit Note', icon: CreditCard },
 ];
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const [isSalesOpen, setIsSalesOpen] = useState(true);
 
   return (
     <>
@@ -59,15 +81,40 @@ export function SidebarNav() {
                 >
                   <item.icon />
                   <span>{item.label}</span>
-                  {item.badge && (
-                    <Badge variant="secondary" className="ml-auto">
-                      {item.badge}
-                    </Badge>
-                  )}
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
           ))}
+          <Collapsible open={isSalesOpen} onOpenChange={setIsSalesOpen}>
+            <SidebarMenuItem>
+                <CollapsibleTrigger asChild>
+                    <SidebarMenuButton>
+                        <DollarSign />
+                        <span>Sales</span>
+                        <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${isSalesOpen ? 'rotate-180' : ''}`} />
+                    </SidebarMenuButton>
+                </CollapsibleTrigger>
+            </SidebarMenuItem>
+            <CollapsibleContent>
+                <SidebarMenuSub>
+                    {salesNavItems.map((item) => (
+                         <SidebarMenuSubItem key={item.href}>
+                            <Link href={item.href} legacyBehavior passHref>
+                                <SidebarMenuSubButton isActive={pathname === item.href}>
+                                    <item.icon />
+                                    <span>{item.label}</span>
+                                    {item.badge && (
+                                        <Badge variant="secondary" className="ml-auto">
+                                        {item.badge}
+                                        </Badge>
+                                    )}
+                                </SidebarMenuSubButton>
+                            </Link>
+                         </SidebarMenuSubItem>
+                    ))}
+                </SidebarMenuSub>
+            </CollapsibleContent>
+          </Collapsible>
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
