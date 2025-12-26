@@ -50,7 +50,6 @@ const navItems = [
 
 const salesNavItems = [
     { href: '/quotations', label: 'Quotations', icon: FileText },
-    { href: '/orders', label: 'Sales Orders', icon: ShoppingCart },
     { href: '/invoices', label: 'Invoices', icon: Receipt },
     { href: '/settings', label: 'Invoice Settings', icon: Settings },
     { href: '/estimate', label: 'Estimate', icon: StickyNote },
