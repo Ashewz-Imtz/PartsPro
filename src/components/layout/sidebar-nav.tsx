@@ -45,11 +45,10 @@ const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/customers', label: 'Customers', icon: Contact },
   { href: '/inventory', label: 'Inventory', icon: Warehouse },
-  { href: '/team', label: 'Team', icon: Users },
+  { href: '/leads', label: 'Leads', icon: Briefcase, badge: '24' },
 ];
 
 const salesNavItems = [
-    { href: '/leads', label: 'Leads', icon: Briefcase, badge: '24' },
     { href: '/quotations', label: 'Quotations', icon: FileText },
     { href: '/orders', label: 'Sales Orders', icon: ShoppingCart },
     { href: '/invoices', label: 'Invoices', icon: Receipt },
@@ -81,10 +80,26 @@ export function SidebarNav() {
                 >
                   <item.icon />
                   <span>{item.label}</span>
+                   {item.badge && (
+                    <Badge variant="secondary" className="ml-auto">
+                      {item.badge}
+                    </Badge>
+                  )}
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
           ))}
+           <SidebarMenuItem>
+                <Link href="/team" legacyBehavior passHref>
+                    <SidebarMenuButton
+                    isActive={pathname === '/team'}
+                    tooltip={{ children: 'Team' }}
+                    >
+                    <Users />
+                    <span>Team</span>
+                    </SidebarMenuButton>
+                </Link>
+            </SidebarMenuItem>
           <Collapsible open={isSalesOpen} onOpenChange={setIsSalesOpen}>
             <SidebarMenuItem>
                 <CollapsibleTrigger asChild>
