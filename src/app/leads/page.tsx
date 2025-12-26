@@ -11,25 +11,23 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 export default function LeadsPage() {
   return (
     <SidebarProvider>
-      <div className="min-h-screen">
-        <Sidebar>
-          <SidebarNav />
-        </Sidebar>
-        <SidebarInset>
-          <Header />
-          <main className="p-4 lg:p-6">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Leads</CardTitle>
-                    <CardDescription>Manage and track all your leads.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <p>Lead management content will be displayed here.</p>
-                </CardContent>
-            </Card>
-          </main>
-        </SidebarInset>
-      </div>
+      <Sidebar>
+        <SidebarNav />
+      </Sidebar>
+      <SidebarInset>
+        <Header />
+        <main className="p-4 lg:p-6">
+          <Card>
+              <CardHeader>
+                  <CardTitle>Leads</CardTitle>
+                  <CardDescription>Manage and track all your leads.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                  <p>Lead management content will be displayed here.</p>
+              </CardContent>
+          </Card>
+        </main>
+      </SidebarInset>
     </SidebarProvider>
   );
 }

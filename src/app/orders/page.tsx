@@ -11,25 +11,23 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 export default function OrdersPage() {
   return (
     <SidebarProvider>
-      <div className="min-h-screen">
-        <Sidebar>
-          <SidebarNav />
-        </Sidebar>
-        <SidebarInset>
-          <Header />
-          <main className="p-4 lg:p-6">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Sales Orders</CardTitle>
-                    <CardDescription>Manage and track all your sales orders.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <p>Sales order management content will be displayed here.</p>
-                </CardContent>
-            </Card>
-          </main>
-        </SidebarInset>
-      </div>
+      <Sidebar>
+        <SidebarNav />
+      </Sidebar>
+      <SidebarInset>
+        <Header />
+        <main className="p-4 lg:p-6">
+          <Card>
+              <CardHeader>
+                  <CardTitle>Sales Orders</CardTitle>
+                  <CardDescription>Manage and track all your sales orders.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                  <p>Sales order management content will be displayed here.</p>
+              </CardContent>
+          </Card>
+        </main>
+      </SidebarInset>
     </SidebarProvider>
   );
 }
