@@ -36,7 +36,7 @@ export default function Dashboard() {
       <SidebarInset>
         <Header />
         <main className="p-4 lg:p-6">
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <StatsCard
               title="Total Revenue"
               value={`AED ${stats.totalRevenue.toLocaleString()}`}
@@ -54,12 +54,6 @@ export default function Dashboard() {
               value={`${stats.conversionRate.toFixed(1)}%`}
               icon={<Activity className="h-4 w-4 text-muted-foreground" />}
               change={stats.conversionRateChange}
-            />
-            <StatsCard
-              title="Active Salespeople"
-              value={stats.activeSalespeople.toString()}
-              icon={<Users className="h-4 w-4 text-muted-foreground" />}
-              description="in the last month"
             />
           </div>
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
