@@ -73,29 +73,12 @@ export default function InventoryPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <h1 className="text-2xl font-semibold">Inventory Items</h1>
-              <div className="flex items-center gap-2">
-                <Button variant="outline">Items</Button>
-                <Button asChild variant="outline">
-                    <Link href="/delivery-challan">Delivery Challan</Link>
-                </Button>
-                <Button asChild variant="outline">
-                    <Link href="/stock-adjustment">Stock Adjustment</Link>
-                </Button>
-                <Button asChild variant="outline">
-                    <Link href="/stock-report">Stock Report</Link>
-                </Button>
-              </div>
             </div>
             <Tabs defaultValue="inventory-list">
               <div className="flex items-center justify-between">
                 <TabsList>
                   <TabsTrigger value="inventory-list">Inventory List</TabsTrigger>
                 </TabsList>
-                <div className="flex items-center gap-2">
-                  <Button variant="outline"><Upload className="mr-2 h-4 w-4" />Bulk Upload</Button>
-                  <Button className="bg-green-600 hover:bg-green-700 text-white"><Plus className="mr-2 h-4 w-4" />Create New Item</Button>
-                  <Button className="bg-green-600 hover:bg-green-700 text-white"><Plus className="mr-2 h-4 w-4" />Create Bundle</Button>
-                </div>
               </div>
               <TabsContent value="inventory-list">
                 <Card>
