@@ -88,7 +88,9 @@ export default function InventoryPage() {
                 <Button asChild variant="outline">
                     <Link href="/stock-adjustment">Stock Adjustment</Link>
                 </Button>
-                <Button variant="outline">Stock Report</Button>
+                <Button asChild variant="outline">
+                    <Link href="/stock-report">Stock Report</Link>
+                </Button>
               </div>
             </div>
             <Tabs defaultValue="inventory-list">
