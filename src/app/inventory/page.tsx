@@ -50,15 +50,15 @@ import {
 import { Search, Upload, Download, Plus, Pencil, Trash2 } from 'lucide-react';
 
 const inventoryItems = [
-    { name: 'Accounting Services', code: '', category: '', stock: 0, price: '0.00' },
-    { name: 'Apple iPhone 15 Pro', code: 'APL-IP15P-256', category: 'Electronics', stock: 12, price: '4,000.00' },
-    { name: 'Dell XPS 15 Laptop', code: 'DEL-XPS15-001', category: 'Electronics', stock: 16, price: '8,999.00' },
-    { name: 'Design', code: 'Design', category: '', stock: 0, price: '1,000.00' },
-    { name: 'Design1', code: 'Design', category: '', stock: 0, price: '500.00' },
-    { name: 'Design2', code: 'Design', category: '', stock: 0, price: '100.00' },
-    { name: 'Design3', code: 'Design', category: '', stock: 0, price: '4,000.00' },
-    { name: 'Design4', code: 'Design', category: '', stock: 0, price: '2,000.00' },
-    { name: 'Design5', code: 'Design', category: '', stock: 0, price: '3,000.00' },
+    { name: 'Accounting Services', code: '', category: '', stock: 0 },
+    { name: 'Apple iPhone 15 Pro', code: 'APL-IP15P-256', category: 'Electronics', stock: 12 },
+    { name: 'Dell XPS 15 Laptop', code: 'DEL-XPS15-001', category: 'Electronics', stock: 16 },
+    { name: 'Design', code: 'Design', category: '', stock: 0 },
+    { name: 'Design1', code: 'Design', category: '', stock: 0 },
+    { name: 'Design2', code: 'Design', category: '', stock: 0 },
+    { name: 'Design3', code: 'Design', category: '', stock: 0 },
+    { name: 'Design4', code: 'Design', category: '', stock: 0 },
+    { name: 'Design5', code: 'Design', category: '', stock: 0 },
 ];
 
 export default function InventoryPage() {
@@ -96,7 +96,6 @@ export default function InventoryPage() {
                           <TableHead>Code</TableHead>
                           <TableHead>Category</TableHead>
                           <TableHead>Stock Qty</TableHead>
-                          <TableHead>Selling Price</TableHead>
                           <TableHead className="text-right">Actions</TableHead>
                         </TableRow>
                       </TableHeader>
@@ -107,7 +106,6 @@ export default function InventoryPage() {
                             <TableCell>{item.code}</TableCell>
                             <TableCell>{item.category}</TableCell>
                             <TableCell>{item.stock}</TableCell>
-                            <TableCell>AED {item.price}</TableCell>
                             <TableCell className="text-right">
                               <div className="flex justify-end gap-2">
                                 <Button variant="ghost" size="icon" className="h-8 w-8">
