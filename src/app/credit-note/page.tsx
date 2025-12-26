@@ -51,9 +51,55 @@ import {
   Download,
   Plus,
   ArrowDown,
-  AlertCircle,
   FileText,
+  Pencil,
+  Trash2,
 } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { format } from 'date-fns';
+
+const creditNotes = [
+    {
+      cnNo: 'CN-2025-001',
+      customerName: 'Global Auto Parts',
+      date: new Date('2025-11-15'),
+      creditAmount: 150.00,
+      referenceInvoice: 'INV-84 KL',
+      status: 'Open',
+    },
+    {
+      cnNo: 'CN-2025-002',
+      customerName: 'Desert Motors',
+      date: new Date('2025-11-10'),
+      creditAmount: 300.50,
+      referenceInvoice: 'INV-78 KL',
+      status: 'Closed',
+    },
+    {
+      cnNo: 'CN-2025-003',
+      customerName: 'Oasis Car Repair',
+      date: new Date('2025-11-05'),
+      creditAmount: 50.00,
+      referenceInvoice: 'INV-67 KL',
+      status: 'Open',
+    },
+    {
+      cnNo: 'CN-2025-004',
+      customerName: 'Speedy Spares',
+      date: new Date('2025-10-28'),
+      creditAmount: 220.75,
+      referenceInvoice: 'INV-55 KL',
+      status: 'Closed',
+    },
+    {
+      cnNo: 'CN-2025-005',
+      customerName: 'Falcon Automotive',
+      date: new Date('2025-10-22'),
+      creditAmount: 85.00,
+      referenceInvoice: 'INV-42 KL',
+      status: 'Open',
+    },
+  ];
 
 export default function CreditNotePage() {
   return (
@@ -130,25 +176,47 @@ export default function CreditNotePage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  <TableRow>
-                    <TableCell colSpan={8}>
-                      <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md flex items-center gap-2">
-                        <AlertCircle className="h-5 w-5" />
-                        <p>
-                          Could not load credit notes. Please check the API
-                          connection.
-                        </p>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell
-                      colSpan={8}
-                      className="text-center text-muted-foreground py-10"
-                    >
-                      No credit notes found.
-                    </TableCell>
-                  </TableRow>
+                  {creditNotes.length > 0 ? (
+                    creditNotes.map((note) => (
+                      <TableRow key={note.cnNo}>
+                        <TableCell>
+                          <Checkbox />
+                        </TableCell>
+                        <TableCell className="font-medium text-blue-600">{note.cnNo}</TableCell>
+                        <TableCell>{note.customerName}</TableCell>
+                        <TableCell>{format(note.date, 'dd MMM yyyy')}</TableCell>
+                        <TableCell>AED {note.creditAmount.toFixed(2)}</TableCell>
+                        <TableCell>{note.referenceInvoice}</TableCell>
+                        <TableCell>
+                          <Badge
+                            variant={note.status === 'Open' ? 'secondary' : 'default'}
+                            className={note.status === 'Open' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}
+                          >
+                            {note.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex gap-2">
+                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                              <Pencil className="h-4 w-4 text-blue-500" />
+                            </Button>
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell
+                        colSpan={8}
+                        className="text-center text-muted-foreground py-10"
+                      >
+                        No credit notes found.
+                      </TableCell>
+                    </TableRow>
+                  )}
                 </TableBody>
               </Table>
             </CardContent>
@@ -166,7 +234,7 @@ export default function CreditNotePage() {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="text-sm text-muted-foreground">0-0 of 0</div>
+              <div className="text-sm text-muted-foreground">1-{creditNotes.length} of {creditNotes.length}</div>
               <Pagination>
                 <PaginationContent>
                   <PaginationItem>
