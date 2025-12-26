@@ -235,16 +235,6 @@ export default function CreditNotePage() {
                 </Select>
               </div>
               <div className="text-sm text-muted-foreground">1-{creditNotes.length} of {creditNotes.length}</div>
-              <Pagination>
-                <PaginationContent>
-                  <PaginationItem>
-                    <PaginationPrevious href="#" size="icon" />
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationNext href="#" size="icon" />
-                  </PaginationItem>
-                </PaginationContent>
-              </Pagination>
             </CardFooter>
           </Card>
         </main>
