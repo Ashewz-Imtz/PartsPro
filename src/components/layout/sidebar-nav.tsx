@@ -69,8 +69,8 @@ export function SidebarNav() {
       <SidebarFooter>
         <SidebarMenu>
            <SidebarMenuItem>
-             <Link href="#" legacyBehavior passHref>
-                <SidebarMenuButton tooltip={{ children: 'Settings' }}>
+             <Link href="/settings" legacyBehavior passHref>
+                <SidebarMenuButton tooltip={{ children: 'Settings' }} isActive={pathname === '/settings'}>
                     <Settings/>
                     <span>Settings</span>
                 </SidebarMenuButton>
