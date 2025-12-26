@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import {
   SidebarProvider,
   Sidebar,
@@ -81,7 +82,9 @@ export default function InventoryPage() {
               <h1 className="text-2xl font-semibold">Inventory Items</h1>
               <div className="flex items-center gap-2">
                 <Button variant="outline">Items</Button>
-                <Button variant="outline">Delivery Challan</Button>
+                <Button asChild variant="outline">
+                    <Link href="/delivery-challan">Delivery Challan</Link>
+                </Button>
                 <Button variant="outline">Stock Adjustment</Button>
                 <Button variant="outline">Stock Report</Button>
               </div>
