@@ -25,4 +25,5 @@ export type Customer = {
     phone?: string;
     address?: string;
     avatarUrl: string;
+    status: 'Active' | 'Inactive';
 }
