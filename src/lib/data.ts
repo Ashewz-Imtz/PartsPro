@@ -1,4 +1,4 @@
-import type { Salesperson, Sale, SalesProcessStage } from '@/lib/types';
+import type { Salesperson, Sale, SalesProcessStage, Customer } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const salespeople: Salesperson[] = [
@@ -33,6 +33,16 @@ const generateSales = (count: number): Sale[] => {
 };
 
 const allSales = generateSales(150);
+
+const customers: Customer[] = [
+    { id: 'CUST001', name: 'Global Auto Parts', email: 'contact@globalautoparts.com', phone: '+971 4 123 4567', address: 'Al Quoz Industrial Area 3, Dubai', avatarUrl: 'https://picsum.photos/seed/cust1/40/40' },
+    { id: 'CUST002', name: 'Desert Motors', email: 'info@desertmotors.ae', phone: '+971 2 987 6543', address: 'Musaffah M-10, Abu Dhabi', avatarUrl: 'https://picsum.photos/seed/cust2/40/40' },
+    { id: 'CUST003', name: 'Oasis Car Repair', email: 'service@oasisrepair.com', phone: '+971 6 555 0101', address: 'Industrial Area 11, Sharjah', avatarUrl: 'https://picsum.photos/seed/cust3/40/40' },
+    { id: 'CUST004', name: 'Speedy Spares', email: 'sales@speedyspares.co', phone: '+971 4 222 3333', address: 'Deira, Dubai', avatarUrl: 'https://picsum.photos/seed/cust4/40/40' },
+    { id: 'CUST005', name: 'Falcon Automotive', email: 'admin@falconauto.ae', phone: '+971 50 111 2222', address: 'Ras Al Khor, Dubai', avatarUrl: 'https://picsum.photos/seed/cust5/40/40' },
+];
+
+export const getCustomers = () => customers;
 
 export const getSalespeople = () => salespeople;
 
