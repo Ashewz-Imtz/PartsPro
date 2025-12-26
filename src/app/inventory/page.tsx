@@ -125,16 +125,6 @@ export default function InventoryPage() {
                 <div className="text-sm text-muted-foreground">
                 1-9 of {inventoryItems.length}
                 </div>
-            <Pagination>
-                <PaginationContent>
-                <PaginationItem>
-                    <PaginationPrevious href="#" size="icon" />
-                </PaginationItem>
-                <PaginationItem>
-                    <PaginationNext href="#" size="icon" />
-                </PaginationItem>
-                </PaginationContent>
-            </Pagination>
             </CardFooter>
         </main>
       </SidebarInset>
