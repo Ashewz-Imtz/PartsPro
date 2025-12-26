@@ -104,8 +104,8 @@ export function SidebarNav() {
             <SidebarMenuItem>
                 <CollapsibleTrigger asChild>
                     <SidebarMenuButton>
-                        <DollarSign />
-                        <span>Sales</span>
+                        <ShoppingCart />
+                        <span>Sales Orders</span>
                         <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${isSalesOpen ? 'rotate-180' : ''}`} />
                     </SidebarMenuButton>
                 </CollapsibleTrigger>
