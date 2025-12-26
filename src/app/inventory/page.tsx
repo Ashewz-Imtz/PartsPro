@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import {
   SidebarProvider,
   Sidebar,
@@ -47,18 +46,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Search, Upload, Download, Plus, Pencil, Trash2 } from 'lucide-react';
+import { Search, Pencil, Trash2 } from 'lucide-react';
 
 const inventoryItems = [
-    { name: 'Accounting Services', code: '', category: '', stock: 0 },
-    { name: 'Apple iPhone 15 Pro', code: 'APL-IP15P-256', category: 'Electronics', stock: 12 },
-    { name: 'Dell XPS 15 Laptop', code: 'DEL-XPS15-001', category: 'Electronics', stock: 16 },
-    { name: 'Design', code: 'Design', category: '', stock: 0 },
-    { name: 'Design1', code: 'Design', category: '', stock: 0 },
-    { name: 'Design2', code: 'Design', category: '', stock: 0 },
-    { name: 'Design3', code: 'Design', category: '', stock: 0 },
-    { name: 'Design4', code: 'Design', category: '', stock: 0 },
-    { name: 'Design5', code: 'Design', category: '', stock: 0 },
+    { name: 'Brake Pads', code: 'BP-001', category: 'Brakes', stock: 150 },
+    { name: 'Oil Filter', code: 'OF-002', category: 'Engine', stock: 300 },
+    { name: 'Air Filter', code: 'AF-003', category: 'Filters', stock: 250 },
+    { name: 'Spark Plug', code: 'SP-004', category: 'Ignition', stock: 500 },
+    { name: 'Battery', code: 'BT-005', category: 'Electrical', stock: 80 },
+    { name: 'Headlight Bulb', code: 'HL-006', category: 'Lighting', stock: 120 },
+    { name: 'Wiper Blade', code: 'WB-007', category: 'Wipers', stock: 200 },
+    { name: 'Alternator', code: 'ALT-008', category: 'Electrical', stock: 45 },
+    { name: 'Radiator', code: 'RAD-009', category: 'Cooling', stock: 30 },
 ];
 
 export default function InventoryPage() {
