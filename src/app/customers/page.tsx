@@ -244,31 +244,6 @@ export default function CustomersPage() {
                 <div className="text-sm text-muted-foreground">
                     Showing 1 to {customers.length} of {customers.length} customers
                 </div>
-                <Pagination>
-                    <PaginationContent>
-                        <PaginationItem>
-                        <PaginationPrevious href="#" />
-                        </PaginationItem>
-                        <PaginationItem>
-                        <PaginationLink href="#" isActive>
-                            1
-                        </PaginationLink>
-                        </PaginationItem>
-                        <PaginationItem>
-                        <PaginationLink href="#">
-                            2
-                        </PaginationLink>
-                        </PaginationItem>
-                        <PaginationItem>
-                        <PaginationLink href="#">
-                            3
-                        </PaginationLink>
-                        </PaginationItem>
-                        <PaginationItem>
-                        <PaginationNext href="#" />
-                        </PaginationItem>
-                    </PaginationContent>
-                </Pagination>
             </CardFooter>
           </Card>
         </main>
