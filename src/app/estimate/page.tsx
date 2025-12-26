@@ -40,7 +40,66 @@ import {
     PaginationPrevious, 
     PaginationNext 
 } from "@/components/ui/pagination";
-import { Search, Upload, Download, Plus, ArrowDown, AlertCircle } from 'lucide-react';
+import { Search, Upload, Download, Plus, ArrowDown, Pencil, Trash2 } from 'lucide-react';
+import { Badge } from "@/components/ui/badge";
+import { format } from 'date-fns';
+
+const estimates = [
+    {
+      estimateNo: 'EST-2025-001',
+      customerName: 'Global Auto Parts',
+      date: new Date('2025-11-20'),
+      expiryDate: new Date('2025-12-20'),
+      amount: 450.00,
+      status: 'Sent',
+    },
+    {
+      estimateNo: 'EST-2025-002',
+      customerName: 'Desert Motors',
+      date: new Date('2025-11-18'),
+      expiryDate: new Date('2025-12-18'),
+      amount: 1200.75,
+      status: 'Accepted',
+    },
+    {
+      estimateNo: 'EST-2025-003',
+      customerName: 'Oasis Car Repair',
+      date: new Date('2025-11-15'),
+      expiryDate: new Date('2025-12-15'),
+      amount: 300.00,
+      status: 'Declined',
+    },
+    {
+      estimateNo: 'EST-2025-004',
+      customerName: 'Speedy Spares',
+      date: new Date('2025-11-12'),
+      expiryDate: new Date('2025-12-12'),
+      amount: 750.50,
+      status: 'Sent',
+    },
+    {
+      estimateNo: 'EST-2025-005',
+      customerName: 'Falcon Automotive',
+      date: new Date('2025-11-10'),
+      expiryDate: new Date('2025-12-10'),
+      amount: 150.00,
+      status: 'Draft',
+    },
+  ];
+  
+  const statusVariant: { [key: string]: 'default' | 'secondary' | 'destructive' | 'outline' } = {
+    'Sent': 'default',
+    'Accepted': 'secondary',
+    'Declined': 'destructive',
+    'Draft': 'outline',
+  };
+
+  const statusColor: { [key: string]: string } = {
+    'Sent': 'bg-blue-100 text-blue-800',
+    'Accepted': 'bg-green-100 text-green-800',
+    'Declined': 'bg-red-100 text-red-800',
+    'Draft': 'bg-gray-100 text-gray-800',
+  }
 
 export default function EstimatePage() {
   return (
@@ -99,19 +158,44 @@ export default function EstimatePage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                    <TableRow>
-                        <TableCell colSpan={8}>
-                            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md flex items-center gap-2">
-                                <AlertCircle className="h-5 w-5" />
-                                <p>Could not load estimates. Please check the API connection.</p>
-                            </div>
+                {estimates.length > 0 ? (
+                    estimates.map((estimate) => (
+                      <TableRow key={estimate.estimateNo}>
+                        <TableCell>
+                          <Checkbox />
                         </TableCell>
-                    </TableRow>
+                        <TableCell className="font-medium text-primary">{estimate.estimateNo}</TableCell>
+                        <TableCell>{estimate.customerName}</TableCell>
+                        <TableCell>{format(estimate.date, 'dd MMM yyyy')}</TableCell>
+                        <TableCell>{format(estimate.expiryDate, 'dd MMM yyyy')}</TableCell>
+                        <TableCell>AED {estimate.amount.toFixed(2)}</TableCell>
+                        <TableCell>
+                          <Badge
+                            variant={statusVariant[estimate.status]}
+                            className={statusColor[estimate.status]}
+                          >
+                            {estimate.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex gap-2">
+                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                              <Pencil className="h-4 w-4 text-blue-500" />
+                            </Button>
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
                     <TableRow>
                         <TableCell colSpan={8} className="text-center text-muted-foreground py-10">
                             No estimates found.
                         </TableCell>
                     </TableRow>
+                  )}
                 </TableBody>
               </Table>
             </CardContent>
@@ -129,17 +213,7 @@ export default function EstimatePage() {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="text-sm text-muted-foreground">0-0 of 0</div>
-              <Pagination>
-                <PaginationContent>
-                  <PaginationItem>
-                    <PaginationPrevious href="#" size="icon" />
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationNext href="#" size="icon" />
-                  </PaginationItem>
-                </PaginationContent>
-              </Pagination>
+              <div className="text-sm text-muted-foreground">1-{estimates.length} of {estimates.length}</div>
             </CardFooter>
           </Card>
         </main>
