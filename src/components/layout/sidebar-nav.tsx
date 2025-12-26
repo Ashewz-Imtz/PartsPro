@@ -72,7 +72,7 @@ export function SidebarNav() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} legacyBehavior passHref>
+              <Link href={item.href}>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
                   tooltip={{ children: item.label }}
@@ -89,7 +89,7 @@ export function SidebarNav() {
             </SidebarMenuItem>
           ))}
            <SidebarMenuItem>
-                <Link href="/team" legacyBehavior passHref>
+                <Link href="/team">
                     <SidebarMenuButton
                     isActive={pathname === '/team'}
                     tooltip={{ children: 'Team' }}
@@ -113,7 +113,7 @@ export function SidebarNav() {
                 <SidebarMenuSub>
                     {salesNavItems.map((item) => (
                          <SidebarMenuSubItem key={item.href}>
-                            <Link href={item.href} legacyBehavior passHref>
+                            <Link href={item.href}>
                                 <SidebarMenuSubButton isActive={pathname === item.href}>
                                     <item.icon />
                                     <span>{item.label}</span>
@@ -134,7 +134,7 @@ export function SidebarNav() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/settings" legacyBehavior passHref>
+            <Link href="/settings">
               <SidebarMenuButton
                 tooltip={{ children: 'Settings' }}
                 isActive={pathname === '/settings'}
