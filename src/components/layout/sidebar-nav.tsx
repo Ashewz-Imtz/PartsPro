@@ -115,7 +115,7 @@ export function SidebarNav() {
                          <SidebarMenuSubItem key={item.href}>
                             <Link href={item.href} passHref>
                                 <SidebarMenuSubButton asChild isActive={pathname === item.href}>
-                                    <>
+                                    <span className="flex items-center gap-2">
                                         <item.icon />
                                         <span>{item.label}</span>
                                         {item.badge && (
@@ -123,7 +123,7 @@ export function SidebarNav() {
                                             {item.badge}
                                             </Badge>
                                         )}
-                                    </>
+                                    </span>
                                 </SidebarMenuSubButton>
                             </Link>
                          </SidebarMenuSubItem>
