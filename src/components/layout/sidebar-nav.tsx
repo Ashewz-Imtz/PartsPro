@@ -113,15 +113,17 @@ export function SidebarNav() {
                 <SidebarMenuSub>
                     {salesNavItems.map((item) => (
                          <SidebarMenuSubItem key={item.href}>
-                            <Link href={item.href}>
-                                <SidebarMenuSubButton isActive={pathname === item.href}>
-                                    <item.icon />
-                                    <span>{item.label}</span>
-                                    {item.badge && (
-                                        <Badge variant="secondary" className="ml-auto">
-                                        {item.badge}
-                                        </Badge>
-                                    )}
+                            <Link href={item.href} passHref>
+                                <SidebarMenuSubButton asChild isActive={pathname === item.href}>
+                                    <>
+                                        <item.icon />
+                                        <span>{item.label}</span>
+                                        {item.badge && (
+                                            <Badge variant="secondary" className="ml-auto">
+                                            {item.badge}
+                                            </Badge>
+                                        )}
+                                    </>
                                 </SidebarMenuSubButton>
                             </Link>
                          </SidebarMenuSubItem>
