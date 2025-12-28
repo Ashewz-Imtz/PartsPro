@@ -42,15 +42,15 @@ import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 
 const inventoryItems = [
-    { name: 'Brake Pads', code: 'BP-001', category: 'Brakes', stock: 150, image: 'https://picsum.photos/seed/bp/400/300' },
-    { name: 'Oil Filter', code: 'OF-002', category: 'Engine', stock: 300, image: 'https://picsum.photos/seed/of/400/300' },
-    { name: 'Air Filter', code: 'AF-003', category: 'Filters', stock: 250, image: 'https://picsum.photos/seed/af/400/300' },
-    { name: 'Spark Plug', code: 'SP-004', category: 'Ignition', stock: 500, image: 'https://picsum.photos/seed/sp/400/300' },
-    { name: 'Battery', code: 'BT-005', category: 'Electrical', stock: 80, image: 'https://picsum.photos/seed/bt/400/300' },
-    { name: 'Headlight Bulb', code: 'HL-006', category: 'Lighting', stock: 120, image: 'https://picsum.photos/seed/hl/400/300' },
-    { name: 'Wiper Blade', code: 'WB-007', category: 'Wipers', stock: 200, image: 'https://picsum.photos/seed/wb/400/300' },
-    { name: 'Alternator', code: 'ALT-008', category: 'Electrical', stock: 45, image: 'https://picsum.photos/seed/alt/400/300' },
-    { name: 'Radiator', code: 'RAD-009', category: 'Cooling', stock: 30, image: 'https://picsum.photos/seed/rad/400/300' },
+    { name: 'Toyota Camry Air Filter', code: 'TC-AF-001', category: 'Filters', stock: 210, image: 'https://picsum.photos/seed/tcf/400/300' },
+    { name: 'Honda Civic Brake Pads', code: 'HC-BP-002', category: 'Brakes', stock: 180, image: 'https://picsum.photos/seed/hcb/400/300' },
+    { name: 'Ford F-150 Oil Filter', code: 'FF-OF-003', category: 'Engine', stock: 350, image: 'https://picsum.photos/seed/ffo/400/300' },
+    { name: 'Nissan Altima Spark Plug', code: 'NA-SP-004', category: 'Ignition', stock: 450, image: 'https://picsum.photos/seed/nas/400/300' },
+    { name: 'BMW 3-Series Battery', code: 'B3-BT-005', category: 'Electrical', stock: 95, image: 'https://picsum.photos/seed/b3b/400/300' },
+    { name: 'Mercedes C-Class Headlight', code: 'MC-HL-006', category: 'Lighting', stock: 75, image: 'https://picsum.photos/seed/mch/400/300' },
+    { name: 'Audi A4 Wiper Blade', code: 'A4-WB-007', category: 'Wipers', stock: 150, image: 'https://picsum.photos/seed/a4w/400/300' },
+    { name: 'Jeep Wrangler Alternator', code: 'JW-ALT-008', category: 'Electrical', stock: 60, image: 'https://picsum.photos/seed/jwa/400/300' },
+    { name: 'Land Rover Discovery Radiator', code: 'LRD-RAD-009', category: 'Cooling', stock: 40, image: 'https://picsum.photos/seed/lrdr/400/300' },
 ];
 
 export default function InventoryPage() {
@@ -109,19 +109,6 @@ export default function InventoryPage() {
             </div>
 
             <CardFooter className="flex justify-end items-center gap-4 mt-6">
-                <div className="flex items-center gap-2 text-sm">
-                <span>Rows per page</span>
-                <Select defaultValue='12'>
-                    <SelectTrigger className="w-20">
-                        <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="12">12</SelectItem>
-                        <SelectItem value="24">24</SelectItem>
-                        <SelectItem value="48">48</SelectItem>
-                    </SelectContent>
-                </Select>
-                </div>
                 <div className="text-sm text-muted-foreground">
                 1-9 of {inventoryItems.length}
                 </div>
