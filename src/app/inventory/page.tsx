@@ -25,19 +25,19 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Search, Plus, Pencil, Trash2 } from 'lucide-react';
+import { Search, Plus, Pencil, Trash2, Archive } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const inventoryItems = [
-    { name: 'Toyota Camry Air Filter', code: 'TC-AF-001', category: 'Filters', stock: 210 },
-    { name: 'Honda Civic Brake Pads', code: 'HC-BP-002', category: 'Brakes', stock: 180 },
-    { name: 'Ford F-150 Oil Filter', code: 'FF-OF-003', category: 'Engine', stock: 350 },
-    { name: 'Nissan Altima Spark Plug', code: 'NA-SP-004', category: 'Ignition', stock: 450 },
-    { name: 'BMW 3-Series Battery', code: 'B3-BT-005', category: 'Electrical', stock: 95 },
-    { name: 'Mercedes C-Class Headlight', code: 'MC-HL-006', category: 'Lighting', stock: 75 },
-    { name: 'Audi A4 Wiper Blade', code: 'A4-WB-007', category: 'Wipers', stock: 150 },
-    { name: 'Jeep Wrangler Alternator', code: 'JW-ALT-008', category: 'Electrical', stock: 60 },
-    { name: 'Land Rover Discovery Radiator', code: 'LRD-RAD-009', category: 'Cooling', stock: 40 },
+    { name: 'Toyota Camry Air Filter', code: 'TC-AF-001', category: 'Filters', stock: 210, reserved: 20 },
+    { name: 'Honda Civic Brake Pads', code: 'HC-BP-002', category: 'Brakes', stock: 180, reserved: 45 },
+    { name: 'Ford F-150 Oil Filter', code: 'FF-OF-003', category: 'Engine', stock: 350, reserved: 10 },
+    { name: 'Nissan Altima Spark Plug', code: 'NA-SP-004', category: 'Ignition', stock: 450, reserved: 100 },
+    { name: 'BMW 3-Series Battery', code: 'B3-BT-005', category: 'Electrical', stock: 95, reserved: 5 },
+    { name: 'Mercedes C-Class Headlight', code: 'MC-HL-006', category: 'Lighting', stock: 75, reserved: 15 },
+    { name: 'Audi A4 Wiper Blade', code: 'A4-WB-007', category: 'Wipers', stock: 150, reserved: 25 },
+    { name: 'Jeep Wrangler Alternator', code: 'JW-ALT-008', category: 'Electrical', stock: 60, reserved: 8 },
+    { name: 'Land Rover Discovery Radiator', code: 'LRD-RAD-009', category: 'Cooling', stock: 40, reserved: 2 },
 ];
 
 export default function InventoryPage() {
@@ -78,6 +78,7 @@ export default function InventoryPage() {
                                 <TableHead>Item Code</TableHead>
                                 <TableHead>Category</TableHead>
                                 <TableHead className="text-right">Stock</TableHead>
+                                <TableHead className="text-right">Reserved</TableHead>
                                 <TableHead className="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -93,6 +94,12 @@ export default function InventoryPage() {
                                         <Badge variant="outline">{item.category}</Badge>
                                     </TableCell>
                                     <TableCell className="text-right">{item.stock}</TableCell>
+                                    <TableCell className="text-right">
+                                        <div className="flex items-center justify-end gap-2">
+                                            <Archive className="h-4 w-4 text-muted-foreground" />
+                                            <span>{item.reserved}</span>
+                                        </div>
+                                    </TableCell>
                                     <TableCell className="text-right">
                                         <div className="flex justify-end gap-2">
                                             <Button variant="ghost" size="icon" className="h-8 w-8">
