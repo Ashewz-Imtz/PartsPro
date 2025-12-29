@@ -104,7 +104,7 @@ service cloud.firestore {
      * @principle Centralizes role management and restricts modification to admins.
      */
     match /roles_admin/{userId} {
-      allow get: if isAdmin();
+      allow get: if isAdmin() || isOwner(userId);
       allow list: if false;
       allow create: if isAdmin();
       allow update: if isAdmin() && isExistingDoc();
@@ -271,3 +271,5 @@ service cloud.firestore {
     }
   }
 }
+
+    
