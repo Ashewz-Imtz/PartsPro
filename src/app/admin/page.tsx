@@ -90,13 +90,13 @@ export function SidebarNav() {
             </SidebarMenuItem>
           ))}
            <SidebarMenuItem>
-                <Link href="/team">
+                <Link href="/sales-team">
                     <SidebarMenuButton
-                    isActive={pathname === '/team'}
-                    tooltip={{ children: 'Team' }}
+                    isActive={pathname === '/sales-team'}
+                    tooltip={{ children: 'Sales Team' }}
                     >
                     <Users />
-                    <span>Team</span>
+                    <span>Sales Team</span>
                     </SidebarMenuButton>
                 </Link>
             </SidebarMenuItem>
