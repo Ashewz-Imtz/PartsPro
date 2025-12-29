@@ -27,7 +27,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Search, Plus, Archive, AlertTriangle, Eye } from 'lucide-react';
+import { Search, Plus, Archive, AlertTriangle, Eye, Filter } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useMemo, useState } from 'react';
@@ -91,6 +91,10 @@ export default function InventoryPage() {
                             <Button variant="outline">
                                 <AlertTriangle className="mr-2 h-4 w-4 text-destructive" />
                                 Low Stock
+                            </Button>
+                            <Button variant="outline">
+                                <Filter className="mr-2 h-4 w-4" />
+                                Filter
                             </Button>
                             <Button>
                                 <Plus className="mr-2 h-4 w-4" />
