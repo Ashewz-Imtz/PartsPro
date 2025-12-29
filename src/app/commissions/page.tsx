@@ -107,10 +107,6 @@ import {
                         <CardTitle>Commission Payouts</CardTitle>
                         <CardDescription>Review and manage commission payouts for your sales team.</CardDescription>
                     </div>
-                    <Button variant="outline">
-                        <Download className="mr-2 h-4 w-4" />
-                        Export Report
-                    </Button>
                 </CardHeader>
                 <CardContent>
                     <Table>
