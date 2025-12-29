@@ -45,7 +45,7 @@ import Link from 'next/link';
 const customerFormSchema = z.object({
     customerType: z.enum(['business', 'individual']),
     typeOfBusiness: z.string().optional(),
-    companyName: z.string().min(2, 'Company name must be at least 2 characters.'),
+    companyName: z.string().optional(),
     displayName: z.string().min(2, 'Display name must be at least 2 characters.'),
     isGstRegistered: z.boolean().default(false),
     gstin: z.string().optional(),
@@ -89,6 +89,108 @@ function GstSection({ control }: { control: any }) {
             )}
         />
     )
+}
+
+function ConditionalFields({ control }: { control: any }) {
+    const customerType = useWatch({
+        control,
+        name: 'customerType',
+    });
+
+    return (
+        <>
+            {customerType === 'business' && (
+                <>
+                    <FormField
+                        control={control}
+                        name="typeOfBusiness"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Type of Business</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Select business type" />
+                                </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                <SelectItem value="distributor">Distributor</SelectItem>
+                                <SelectItem value="retailer">Retailer</SelectItem>
+                                <SelectItem value="service-center">Service Center</SelectItem>
+                                <SelectItem value="sole-proprietorship">Sole Proprietorship</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                     <FormField
+                        control={control}
+                        name="companyName"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Company Name</FormLabel>
+                            <FormControl>
+                            <Input {...field} />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                </>
+            )}
+             <FormField
+                control={control}
+                name="displayName"
+                render={({ field }) => (
+                <FormItem>
+                    <FormLabel>Display Name *</FormLabel>
+                    <FormControl>
+                    <Input {...field} />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
+            
+            <div className="rounded-md border p-4 space-y-4">
+                <FormLabel>Tax Registration</FormLabel>
+                <FormField
+                    control={control}
+                    name="isGstRegistered"
+                    render={({ field }) => (
+                        <FormItem className="flex flex-row items-center justify-between">
+                            <FormLabel className="font-normal">GST Registered</FormLabel>
+                            <FormControl>
+                                <Switch
+                                checked={field.value}
+                                onCheckedChange={field.onChange}
+                                />
+                            </FormControl>
+                        </FormItem>
+                    )}
+                />
+                <GstSection control={control} />
+                <FormField
+                    control={control}
+                    name="pan"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>PAN</FormLabel>
+                        <div className="relative">
+                            <FormControl>
+                                <Input {...field} />
+                            </FormControl>
+                            <Info className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        </div>
+                        <FormDescription>{customerType === 'individual' ? "For a(n) Individual, the 4th character of the PAN must be 'P'." : "Format: ABCDE1234F."}</FormDescription>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                />
+            </div>
+        </>
+    );
 }
 
 export default function NewCustomerPage() {
@@ -161,93 +263,7 @@ export default function NewCustomerPage() {
                         )}
                     />
                     
-                    <FormField
-                        control={form.control}
-                        name="typeOfBusiness"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>Type of Business</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                <FormControl>
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Select business type" />
-                                </SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                <SelectItem value="distributor">Distributor</SelectItem>
-                                <SelectItem value="retailer">Retailer</SelectItem>
-                                <SelectItem value="service-center">Service Center</SelectItem>
-                                </SelectContent>
-                            </Select>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-
-                    <FormField
-                        control={form.control}
-                        name="companyName"
-                        render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>Company Name</FormLabel>
-                            <FormControl>
-                            <Input {...field} />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                        )}
-                    />
-
-                    <FormField
-                        control={form.control}
-                        name="displayName"
-                        render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>Display Name *</FormLabel>
-                            <FormControl>
-                            <Input {...field} />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                        )}
-                    />
-                    
-                    <div className="rounded-md border p-4 space-y-4">
-                        <FormLabel>Tax Registration</FormLabel>
-                        <FormField
-                            control={form.control}
-                            name="isGstRegistered"
-                            render={({ field }) => (
-                                <FormItem className="flex flex-row items-center justify-between">
-                                    <FormLabel className="font-normal">GST Registered</FormLabel>
-                                    <FormControl>
-                                        <Switch
-                                        checked={field.value}
-                                        onCheckedChange={field.onChange}
-                                        />
-                                    </FormControl>
-                                </FormItem>
-                            )}
-                        />
-                        <GstSection control={form.control} />
-                        <FormField
-                            control={form.control}
-                            name="pan"
-                            render={({ field }) => (
-                                <FormItem>
-                                <FormLabel>PAN</FormLabel>
-                                <div className="relative">
-                                    <FormControl>
-                                        <Input {...field} />
-                                    </FormControl>
-                                    <Info className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                </div>
-                                <FormDescription>Format: ABCDE1234F.</FormDescription>
-                                <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                    </div>
+                    <ConditionalFields control={form.control} />
                     
                     <div>
                         <h3 className="text-lg font-medium text-primary mb-4">Primary Contact</h3>
