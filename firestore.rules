@@ -1,0 +1,273 @@
+/**
+ * Core Philosophy:
+ * This ruleset implements a Role-Based Access Control (RBAC) model with two primary roles: "Admin" and "Salesperson".
+ * Admins have comprehensive read and write access across the system, especially for managing configurations like commission slabs.
+ * Salespeople are restricted to documents they own, enforced by a denormalized `salespersonId` field on all relevant sales documents.
+ * This approach prioritizes performance and strong authorization by avoiding cross-document reads in rules wherever possible.
+ *
+ * Data Structure:
+ * The data is organized into flat, top-level collections (e.g., /leads, /invoices).
+ * Admin privileges are granted by the existence of a document in the `/roles_admin/{userId}` collection, which serves as a fast and simple role-check mechanism.
+ * User profile data is stored separately in `/users/{userId}`.
+ *
+ * Key Security Decisions:
+ * - Admin-Only Management: Critical configuration data, such as `/commission_slabs`, and sensitive operations, like modifying `/commission_payouts`, are strictly limited to users with the Admin role.
+ * - Denormalized Ownership: To ensure fast and secure access checks, the `salespersonId` is denormalized (copied) onto every sales-related document. This enforces ownership without slow and costly `get()` calls.
+ * - Disallowed Listing: To prevent data leakage and enumeration attacks, general listing is disabled on collections containing private user data (e.g., `/users`). Admins are typically granted list access for dashboard functionality, while salespeople must use specific, indexed queries to retrieve their own data.
+ * - Secure Default: The default security posture is to deny access. Permissions are granted explicitly based on a user's role (Admin) or their direct ownership of a document (Salesperson).
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------------------------------------------------------------------
+    // Helper Functions
+    // ---------------------------------------------------------------------
+
+    /**
+     * Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the requesting user's UID matches the given userId.
+     * Used for rules where a user owns a document or data tree.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks if the document being accessed already exists.
+     * CRITICAL for all update and delete operations.
+     */
+    function isExistingDoc() {
+      return resource != null;
+    }
+
+    /**
+     * Checks if the user has an admin role.
+     * Admin status is granted by the existence of a document in the /roles_admin collection.
+     */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /**
+     * Checks if the requesting user is the salesperson assigned to a document.
+     * Assumes the salesperson's document ID is their authentication UID.
+     */
+    function isSalespersonOwner(docData) {
+      return isSignedIn() && docData.salespersonId == request.auth.uid;
+    }
+
+    /**
+     * Validates that the salespersonId on a document cannot be changed after creation.
+     */
+    function isImmutableSalespersonId() {
+      return request.resource.data.salespersonId == resource.data.salespersonId;
+    }
+
+    /**
+     * Verifies that the admin creating or modifying a document is stamping their own UID.
+     */
+    function isAdminAttributionValid() {
+      return request.resource.data.adminId == request.auth.uid;
+    }
+
+    // ---------------------------------------------------------------------
+    // User & Role Collections
+    // ---------------------------------------------------------------------
+
+    /**
+     * @description Manages user profile data.
+     * @path /users/{userId}
+     * @allow (create) A new user can create their own profile document.
+     * @deny (get) A user cannot read another user's profile.
+     * @principle Restricts access to a user's own data tree.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isOwner(userId) && isExistingDoc() && request.resource.data.id == resource.data.id;
+      allow delete: if isOwner(userId) && isExistingDoc();
+    }
+
+    /**
+     * @description Manages admin role grants. Existence of a doc grants admin rights.
+     * @path /roles_admin/{userId}
+     * @allow (create) An existing admin can create a document to grant another user admin rights.
+     * @deny (get) A non-admin cannot check if another user is an admin.
+     * @principle Centralizes role management and restricts modification to admins.
+     */
+    match /roles_admin/{userId} {
+      allow get: if isAdmin();
+      allow list: if false;
+      allow create: if isAdmin();
+      allow update: if isAdmin() && isExistingDoc();
+      allow delete: if isAdmin() && isExistingDoc();
+    }
+
+    // ---------------------------------------------------------------------
+    // Core Business Data (Salespeople & Teams)
+    // ---------------------------------------------------------------------
+
+    /**
+     * @description Stores public information about salespeople.
+     * @path /salespeople/{salespersonId}
+     * @allow (get) Any authenticated user can read salesperson details.
+     * @deny (create) Only an admin can create a new salesperson record.
+     * @principle Segregates public read access from admin-only write access.
+     */
+    match /salespeople/{salespersonId} {
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin();
+      allow update: if isAdmin() && isExistingDoc();
+      allow delete: if isAdmin() && isExistingDoc();
+    }
+
+    /**
+     * @description Stores public information about sales teams.
+     * @path /sales_teams/{salesTeamId}
+     * @allow (list) Any authenticated user can list all sales teams.
+     * @deny (update) A non-admin cannot modify a sales team's details.
+     * @principle Segregates public read access from admin-only write access.
+     */
+    match /sales_teams/{salesTeamId} {
+      allow get, list: if isSignedIn();
+      allow create: if isAdmin();
+      allow update: if isAdmin() && isExistingDoc();
+      allow delete: if isAdmin() && isExistingDoc();
+    }
+
+    // ---------------------------------------------------------------------
+    // Sales Workflow Collections
+    // ---------------------------------------------------------------------
+
+    /**
+     * @description Sales leads. Can be accessed by the assigned salesperson or any admin.
+     * @path /leads/{leadId}
+     * @allow (get) The salesperson with UID matching `resource.data.salespersonId` can read the lead.
+     * @deny (update) A salesperson cannot update a lead assigned to another salesperson.
+     * @principle Enforces document ownership for reads and writes via a denormalized field.
+     */
+    match /leads/{leadId} {
+      allow get: if isAdmin() || isSalespersonOwner(resource.data);
+      allow list: if isAdmin();
+      allow create: if isAdmin() || isSalespersonOwner(request.resource.data);
+      allow update: if (isAdmin() || isSalespersonOwner(resource.data)) && isExistingDoc() && isImmutableSalespersonId();
+      allow delete: if (isAdmin() || isSalespersonOwner(resource.data)) && isExistingDoc();
+    }
+
+    /**
+     * @description Sales quotations. Can be accessed by the assigned salesperson or any admin.
+     * @path /quotations/{quotationId}
+     * @allow (create) A salesperson can create a new quotation and assign it to themselves.
+     * @deny (get) A user cannot read a quotation if they are not an admin or the assigned salesperson.
+     * @principle Enforces document ownership for reads and writes via a denormalized field.
+     */
+    match /quotations/{quotationId} {
+      allow get: if isAdmin() || isSalespersonOwner(resource.data);
+      allow list: if isAdmin();
+      allow create: if isAdmin() || isSalespersonOwner(request.resource.data);
+      allow update: if (isAdmin() || isSalespersonOwner(resource.data)) && isExistingDoc() && isImmutableSalespersonId();
+      allow delete: if (isAdmin() || isSalespersonOwner(resource.data)) && isExistingDoc();
+    }
+
+    /**
+     * @description Sales orders. Can be accessed by the assigned salesperson or any admin.
+     * @path /sales_orders/{salesOrderId}
+     * @allow (get) An admin can read any sales order.
+     * @deny (delete) A salesperson cannot delete a sales order assigned to someone else.
+     * @principle Enforces document ownership for reads and writes via a denormalized field.
+     */
+    match /sales_orders/{salesOrderId} {
+      allow get: if isAdmin() || isSalespersonOwner(resource.data);
+      allow list: if isAdmin();
+      allow create: if isAdmin() || isSalespersonOwner(request.resource.data);
+      allow update: if (isAdmin() || isSalespersonOwner(resource.data)) && isExistingDoc() && isImmutableSalespersonId();
+      allow delete: if (isAdmin() || isSalespersonOwner(resource.data)) && isExistingDoc();
+    }
+
+    /**
+     * @description Delivery notes. Can be accessed by the assigned salesperson or any admin.
+     * @path /delivery_notes/{deliveryNoteId}
+     * @allow (get) The assigned salesperson can read their own delivery note.
+     * @deny (list) A salesperson cannot list all delivery notes in the system.
+     * @principle Enforces document ownership for reads and writes via a denormalized field.
+     */
+    match /delivery_notes/{deliveryNoteId} {
+      allow get: if isAdmin() || isSalespersonOwner(resource.data);
+      allow list: if isAdmin();
+      allow create: if isAdmin() || isSalespersonOwner(request.resource.data);
+      allow update: if (isAdmin() || isSalespersonOwner(resource.data)) && isExistingDoc() && isImmutableSalespersonId();
+      allow delete: if (isAdmin() || isSalespersonOwner(resource.data)) && isExistingDoc();
+    }
+
+    /**
+     * @description Invoices. Can be accessed by the assigned salesperson or any admin.
+     * @path /invoices/{invoiceId}
+     * @allow (get) The salesperson with UID `resource.data.salespersonId` can read the invoice.
+     * @deny (update) A salesperson cannot change the `salespersonId` on an existing invoice.
+     * @principle Enforces document ownership for reads and writes via a denormalized field.
+     */
+    match /invoices/{invoiceId} {
+      allow get: if isAdmin() || isSalespersonOwner(resource.data);
+      allow list: if isAdmin();
+      allow create: if isAdmin() || isSalespersonOwner(request.resource.data);
+      allow update: if (isAdmin() || isSalespersonOwner(resource.data)) && isExistingDoc() && isImmutableSalespersonId();
+      allow delete: if (isAdmin() || isSalespersonOwner(resource.data)) && isExistingDoc();
+    }
+
+    /**
+     * @description Payment collections. Read access requires checking the parent invoice. Writes are admin-only.
+     * @path /collections/{collectionId}
+     * @allow (get) An admin or the owner of the parent invoice can read this collection record.
+     * @deny (create) A salesperson cannot create a collection record directly.
+     * @principle Uses a cross-document `get()` for authorization when denormalization is absent.
+     */
+    match /collections/{collectionId} {
+      allow get: if isAdmin() || (isExistingDoc() && isSalespersonOwner(get(/databases/$(database)/documents/invoices/$(resource.data.invoiceId)).data));
+      allow list: if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isAdmin() && isExistingDoc();
+      allow delete: if isAdmin() && isExistingDoc();
+    }
+
+    // ---------------------------------------------------------------------
+    // Commission Collections
+    // ---------------------------------------------------------------------
+
+    /**
+     * @description Commission slab definitions. Strictly admin-only.
+     * @path /commission_slabs/{commissionSlabId}
+     * @allow (get) An admin can read commission slab configurations.
+     * @deny (create) A non-admin cannot create a new commission slab.
+     * @principle Restricts access to sensitive configuration data to admin users.
+     */
+    match /commission_slabs/{commissionSlabId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isAdmin() && isExistingDoc();
+      allow delete: if isAdmin() && isExistingDoc();
+    }
+
+    /**
+     * @description Commission payout records. Readable by admins and the relevant salesperson. Writable only by admins.
+     * @path /commission_payouts/{commissionPayoutId}
+     * @allow (get) A salesperson can view their own commission payout record.
+     * @deny (update) A salesperson cannot modify their own commission payout; only an admin can.
+     * @principle Enforces document ownership for reads, but restricts sensitive writes to admins.
+     */
+    match /commission_payouts/{commissionPayoutId} {
+      allow get: if isAdmin() || isSalespersonOwner(resource.data);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isAdminAttributionValid();
+      allow update: if isAdmin() && isExistingDoc() && isImmutableSalespersonId() && isAdminAttributionValid();
+      allow delete: if isAdmin() && isExistingDoc();
+    }
+  }
+}

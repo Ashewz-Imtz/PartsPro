@@ -1,0 +1,589 @@
+{
+  "entities": {
+    "Lead": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Lead",
+      "type": "object",
+      "description": "Represents a sales lead or enquiry.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Lead entity."
+        },
+        "salespersonId": {
+          "type": "string",
+          "description": "Reference to Salesperson. (Relationship: Salesperson 1:N Lead)"
+        },
+        "teamId": {
+          "type": "string",
+          "description": "Reference to SalesTeam. (Relationship: SalesTeam 1:N Lead)"
+        },
+        "enquiryDetails": {
+          "type": "string",
+          "description": "Details of the sales enquiry."
+        },
+        "dateCreated": {
+          "type": "string",
+          "description": "Date and time when the lead was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "salespersonId",
+        "teamId",
+        "enquiryDetails",
+        "dateCreated"
+      ]
+    },
+    "Quotation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Quotation",
+      "type": "object",
+      "description": "Represents a sales quotation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Quotation entity."
+        },
+        "leadId": {
+          "type": "string",
+          "description": "Reference to Lead. (Relationship: Lead 1:N Quotation)"
+        },
+        "salespersonId": {
+          "type": "string",
+          "description": "Reference to Salesperson. (Relationship: Salesperson 1:N Quotation)"
+        },
+        "quotationDetails": {
+          "type": "string",
+          "description": "Details of the quotation, including items and prices."
+        },
+        "dateCreated": {
+          "type": "string",
+          "description": "Date and time when the quotation was created.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the quotation (e.g., Draft, Sent, Approved, Rejected)."
+        }
+      },
+      "required": [
+        "id",
+        "leadId",
+        "salespersonId",
+        "quotationDetails",
+        "dateCreated",
+        "status"
+      ]
+    },
+    "SalesOrder": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SalesOrder",
+      "type": "object",
+      "description": "Represents a sales order.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SalesOrder entity."
+        },
+        "quotationId": {
+          "type": "string",
+          "description": "Reference to Quotation. (Relationship: Quotation 1:N SalesOrder)"
+        },
+        "salespersonId": {
+          "type": "string",
+          "description": "Reference to Salesperson. (Relationship: Salesperson 1:N SalesOrder)"
+        },
+        "orderDate": {
+          "type": "string",
+          "description": "Date when the sales order was placed.",
+          "format": "date-time"
+        },
+        "orderDetails": {
+          "type": "string",
+          "description": "Details of the sales order."
+        },
+        "isApproved": {
+          "type": "boolean",
+          "description": "Indicates whether the sales order has been approved."
+        }
+      },
+      "required": [
+        "id",
+        "quotationId",
+        "salespersonId",
+        "orderDate",
+        "orderDetails",
+        "isApproved"
+      ]
+    },
+    "DeliveryNote": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "DeliveryNote",
+      "type": "object",
+      "description": "Represents a delivery note.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the DeliveryNote entity."
+        },
+        "salesOrderId": {
+          "type": "string",
+          "description": "Reference to SalesOrder. (Relationship: SalesOrder 1:N DeliveryNote)"
+        },
+        "salespersonId": {
+          "type": "string",
+          "description": "Reference to Salesperson. (Relationship: Salesperson 1:N DeliveryNote)"
+        },
+        "deliveryDate": {
+          "type": "string",
+          "description": "Date when the delivery was made.",
+          "format": "date-time"
+        },
+        "deliveryDetails": {
+          "type": "string",
+          "description": "Details of the delivery."
+        }
+      },
+      "required": [
+        "id",
+        "salesOrderId",
+        "salespersonId",
+        "deliveryDate",
+        "deliveryDetails"
+      ]
+    },
+    "Invoice": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Invoice",
+      "type": "object",
+      "description": "Represents an invoice.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Invoice entity."
+        },
+        "deliveryNoteId": {
+          "type": "string",
+          "description": "Reference to DeliveryNote. (Relationship: DeliveryNote 1:N Invoice)"
+        },
+        "salespersonId": {
+          "type": "string",
+          "description": "Reference to Salesperson. (Relationship: Salesperson 1:N Invoice)"
+        },
+        "invoiceDate": {
+          "type": "string",
+          "description": "Date when the invoice was generated.",
+          "format": "date-time"
+        },
+        "invoiceDetails": {
+          "type": "string",
+          "description": "Details of the invoice."
+        },
+        "amountDue": {
+          "type": "number",
+          "description": "Total amount due on the invoice."
+        }
+      },
+      "required": [
+        "id",
+        "deliveryNoteId",
+        "salespersonId",
+        "invoiceDate",
+        "invoiceDetails",
+        "amountDue"
+      ]
+    },
+    "Collection": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Collection",
+      "type": "object",
+      "description": "Represents a collection or payment.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Collection entity."
+        },
+        "invoiceId": {
+          "type": "string",
+          "description": "Reference to Invoice. (Relationship: Invoice 1:N Collection)"
+        },
+        "collectionDate": {
+          "type": "string",
+          "description": "Date when the collection was made.",
+          "format": "date-time"
+        },
+        "amountCollected": {
+          "type": "number",
+          "description": "Amount collected."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Method of payment (e.g., Cash, Credit Card, Bank Transfer)."
+        }
+      },
+      "required": [
+        "id",
+        "invoiceId",
+        "collectionDate",
+        "amountCollected",
+        "paymentMethod"
+      ]
+    },
+    "Salesperson": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Salesperson",
+      "type": "object",
+      "description": "Represents a salesperson.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Salesperson entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the salesperson."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the salesperson.",
+          "format": "email"
+        },
+        "salesTeamId": {
+          "type": "string",
+          "description": "Reference to SalesTeam. (Relationship: SalesTeam 1:N Salesperson)"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "salesTeamId"
+      ]
+    },
+    "SalesTeam": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SalesTeam",
+      "type": "object",
+      "description": "Represents a sales team or branch.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SalesTeam entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the sales team or branch."
+        },
+        "location": {
+          "type": "string",
+          "description": "Location of the sales team or branch."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "location"
+      ]
+    },
+    "CommissionSlab": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CommissionSlab",
+      "type": "object",
+      "description": "Represents a commission slab for calculating commission.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CommissionSlab entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name or description of the commission slab."
+        },
+        "slabType": {
+          "type": "string",
+          "description": "The method/type of commission calculation this represents (e.g., Flat, Margin-Based, Slab-Based, Collection-Based, Hybrid)"
+        },
+        "details": {
+          "type": "string",
+          "description": "Details of the commission slab, potentially stored as JSON or stringified JSON."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "slabType",
+        "details"
+      ]
+    },
+    "CommissionPayout": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CommissionPayout",
+      "type": "object",
+      "description": "Represents a commission payout record.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CommissionPayout entity."
+        },
+        "invoiceId": {
+          "type": "string",
+          "description": "Reference to Invoice. (Relationship: Invoice 1:N CommissionPayout)"
+        },
+        "salespersonId": {
+          "type": "string",
+          "description": "Reference to Salesperson. (Relationship: Salesperson 1:N CommissionPayout)"
+        },
+        "commissionAmount": {
+          "type": "number",
+          "description": "The final calculated commission amount."
+        },
+        "payoutDate": {
+          "type": "string",
+          "description": "Date when the commission was paid out.",
+          "format": "date-time"
+        },
+        "adminId": {
+          "type": "string",
+          "description": "Reference to the Admin user who approved or adjusted this commission payout. (Relationship: User 1:N CommissionPayout)"
+        }
+      },
+      "required": [
+        "id",
+        "invoiceId",
+        "salespersonId",
+        "commissionAmount",
+        "payoutDate"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the system (e.g., admin).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "Username of the user."
+        },
+        "role": {
+          "type": "string",
+          "description": "Role of the user (e.g., Admin, Manager)."
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "role"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user information. Used for authentication and authorization (admin roles).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Indicates admin role for the user. Existence of a document grants admin privileges.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/salespeople/{salespersonId}",
+        "definition": {
+          "entityName": "Salesperson",
+          "schema": {
+            "$ref": "#/backend/entities/Salesperson"
+          },
+          "description": "Stores salesperson information.",
+          "params": [
+            {
+              "name": "salespersonId",
+              "description": "The unique identifier of the salesperson."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/sales_teams/{salesTeamId}",
+        "definition": {
+          "entityName": "SalesTeam",
+          "schema": {
+            "$ref": "#/backend/entities/SalesTeam"
+          },
+          "description": "Stores sales team information.",
+          "params": [
+            {
+              "name": "salesTeamId",
+              "description": "The unique identifier of the sales team."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/leads/{leadId}",
+        "definition": {
+          "entityName": "Lead",
+          "schema": {
+            "$ref": "#/backend/entities/Lead"
+          },
+          "description": "Stores lead information. Includes salespersonId and teamId for authorization.",
+          "params": [
+            {
+              "name": "leadId",
+              "description": "The unique identifier of the lead."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/quotations/{quotationId}",
+        "definition": {
+          "entityName": "Quotation",
+          "schema": {
+            "$ref": "#/backend/entities/Quotation"
+          },
+          "description": "Stores quotation information. Includes salespersonId for authorization.",
+          "params": [
+            {
+              "name": "quotationId",
+              "description": "The unique identifier of the quotation."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/sales_orders/{salesOrderId}",
+        "definition": {
+          "entityName": "SalesOrder",
+          "schema": {
+            "$ref": "#/backend/entities/SalesOrder"
+          },
+          "description": "Stores sales order information. Includes salespersonId for authorization.",
+          "params": [
+            {
+              "name": "salesOrderId",
+              "description": "The unique identifier of the sales order."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/delivery_notes/{deliveryNoteId}",
+        "definition": {
+          "entityName": "DeliveryNote",
+          "schema": {
+            "$ref": "#/backend/entities/DeliveryNote"
+          },
+          "description": "Stores delivery note information. Includes salespersonId for authorization.",
+          "params": [
+            {
+              "name": "deliveryNoteId",
+              "description": "The unique identifier of the delivery note."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/invoices/{invoiceId}",
+        "definition": {
+          "entityName": "Invoice",
+          "schema": {
+            "$ref": "#/backend/entities/Invoice"
+          },
+          "description": "Stores invoice information. Includes salespersonId for authorization.",
+          "params": [
+            {
+              "name": "invoiceId",
+              "description": "The unique identifier of the invoice."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/collections/{collectionId}",
+        "definition": {
+          "entityName": "Collection",
+          "schema": {
+            "$ref": "#/backend/entities/Collection"
+          },
+          "description": "Stores collection information.",
+          "params": [
+            {
+              "name": "collectionId",
+              "description": "The unique identifier of the collection."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/commission_slabs/{commissionSlabId}",
+        "definition": {
+          "entityName": "CommissionSlab",
+          "schema": {
+            "$ref": "#/backend/entities/CommissionSlab"
+          },
+          "description": "Stores commission slab definitions.  Accessible only by admins.",
+          "params": [
+            {
+              "name": "commissionSlabId",
+              "description": "The unique identifier of the commission slab."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/commission_payouts/{commissionPayoutId}",
+        "definition": {
+          "entityName": "CommissionPayout",
+          "schema": {
+            "$ref": "#/backend/entities/CommissionPayout"
+          },
+          "description": "Stores commission payout records. Includes salespersonId and adminId. AdminId tracks who approved/edited payout.",
+          "params": [
+            {
+              "name": "commissionPayoutId",
+              "description": "The unique identifier of the commission payout."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support the PartsPro application's sales order and commission calculation workflow. The structure prioritizes Authorization Independence by denormalizing key authorization data (salespersonId, teamId) throughout the sales process. This avoids costly and complex `get()` calls in security rules. Path-based ownership is used where appropriate (e.g., Leads owned by a Salesperson). Collaborative data (e.g., admin-controlled commission slabs) are segregated into dedicated collections.\n\n**Authorization Independence:** The `salespersonId` and `teamId` are included in every document related to the sales process (Leads, Quotations, SalesOrders, DeliveryNotes, Invoices, CommissionPayouts). This allows security rules to validate ownership and team membership without needing to perform `get()` operations to parent documents. For CommissionSlabs, only admins have access, enforced via the `/roles_admin/{uid}` collection.\n\n**QAPs (Rules are not Filters):**\n*   List operations are secured by path-based ownership or membership maps. Salespeople can only list Leads, Quotations, SalesOrders, DeliveryNotes, and Invoices associated with their `salespersonId`.\n*   Admin access to commission slabs is controlled using the `/roles_admin/{uid}` collection.\n\n**Commissions:** Commission data is managed through `CommissionSlabs` and `CommissionPayouts`. `CommissionSlabs` define the calculation models, while `CommissionPayouts` record individual payouts, linking them to invoices and salespeople. Admins manage `CommissionSlabs` and can edit `CommissionPayouts` before approval.\n\n**Admin Role:** Administrative privileges are managed through the `/roles_admin/{uid}` collection. The existence of a document at this path grants admin access to specific functionalities, such as managing commission slabs and payout overrides.\n\n**Auditability:** The structure supports auditability by locking approved sales orders and tracking the `adminId` of the user who approved or adjusted a `CommissionPayout`."
+  }
+}
