@@ -24,7 +24,6 @@ import { CommissionsOverview } from '@/components/dashboard/commissions-overview
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { InvoiceStatus } from '@/components/dashboard/invoice-status';
 
 export default function Dashboard() {
   const stats = getDashboardStats();
@@ -107,10 +106,9 @@ export default function Dashboard() {
               description="this month"
             />
           </div>
-          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <SalesFunnelChart data={salesFunnelData} />
             <TopPerformers data={topPerformers} />
-            <InvoiceStatus />
           </div>
           <div className="mt-6">
             <RecentSales data={recentSales} />
