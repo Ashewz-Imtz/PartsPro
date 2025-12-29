@@ -67,9 +67,6 @@ const staffFormSchema = z.object({
   }),
   department: z.string().optional(),
   designation: z.string().optional(),
-  reimbursementClaimsEnabled: z.boolean().default(false),
-  isSalesAgent: z.boolean().default(false),
-  addToPayroll: z.boolean().default(false),
 });
 
 type StaffFormValues = z.infer<typeof staffFormSchema>;
@@ -242,53 +239,6 @@ function EmploymentDetailsStep({ form }: { form: any}) {
                     )}
                 />
             </div>
-            <div className="space-y-4 rounded-md border p-4">
-                <FormField
-                    control={form.control}
-                    name="reimbursementClaimsEnabled"
-                    render={({ field }) => (
-                        <FormItem className="flex flex-row items-center justify-between">
-                            <FormLabel className="font-normal">Reimbursement Claims Enabled</FormLabel>
-                            <FormControl>
-                                <Switch
-                                checked={field.value}
-                                onCheckedChange={field.onChange}
-                                />
-                            </FormControl>
-                        </FormItem>
-                    )}
-                />
-                 <FormField
-                    control={form.control}
-                    name="isSalesAgent"
-                    render={({ field }) => (
-                        <FormItem className="flex flex-row items-center justify-between">
-                            <FormLabel className="font-normal">Is a Sales Agent</FormLabel>
-                            <FormControl>
-                                <Switch
-                                checked={field.value}
-                                onCheckedChange={field.onChange}
-                                />
-                            </FormControl>
-                        </FormItem>
-                    )}
-                />
-                 <FormField
-                    control={form.control}
-                    name="addToPayroll"
-                    render={({ field }) => (
-                        <FormItem className="flex flex-row items-center justify-between">
-                            <FormLabel className="font-normal">Add to Payroll</FormLabel>
-                            <FormControl>
-                                <Switch
-                                checked={field.value}
-                                onCheckedChange={field.onChange}
-                                />
-                            </FormControl>
-                        </FormItem>
-                    )}
-                />
-            </div>
         </div>
     )
 }
@@ -311,9 +261,6 @@ export default function NewSalespersonPage() {
       email: '',
       department: '',
       designation: '',
-      reimbursementClaimsEnabled: false,
-      isSalesAgent: true,
-      addToPayroll: false,
     },
   });
 
