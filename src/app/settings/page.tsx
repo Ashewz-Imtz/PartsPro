@@ -85,6 +85,7 @@ const salesBasedCommissions = [
     { id: 'inventory', name: 'Inventory-based Sales Commission' },
     { id: 'margin', name: 'Gross Margin (Sales - Cost) Based Commission' },
     { id: 'referral-sales', name: 'Referral Commission' },
+    { id: 'hybrid', name: 'Hybrid Commission' },
 ];
 
 const internalControlCommissions = [
@@ -152,7 +153,7 @@ function CommissionModelForm({ control }: { control: any }) {
                     <FormItem>
                         <FormLabel>Commission Rate (%)</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="e.g., 5" {...field} />
+                            <Input type="number" placeholder="e.g., 5" {...field} onChange={e => field.onChange(parseInt(e.target.value))} />
                         </FormControl>
                         <FormMessage />
                     </FormItem>
@@ -192,6 +193,20 @@ function CommissionModelForm({ control }: { control: any }) {
                  </div>
             </Card>
         );
+        case 'target':
+            return <Card className="bg-muted/50 p-4"><h4 className="font-medium mb-2">Target-based Commission</h4><p className="text-sm text-muted-foreground">Configuration UI for this model will be here.</p></Card>
+        case 'accelerator':
+            return <Card className="bg-muted/50 p-4"><h4 className="font-medium mb-2">Accelerator Commission</h4><p className="text-sm text-muted-foreground">Configuration UI for this model will be here.</p></Card>
+        case 'variable':
+            return <Card className="bg-muted/50 p-4"><h4 className="font-medium mb-2">Target-based Variable Commission</h4><p className="text-sm text-muted-foreground">Configuration UI for this model will be here.</p></Card>
+        case 'inventory':
+            return <Card className="bg-muted/50 p-4"><h4 className="font-medium mb-2">Inventory-based Sales Commission</h4><p className="text-sm text-muted-foreground">Configuration UI for this model will be here.</p></Card>
+        case 'margin':
+            return <Card className="bg-muted/50 p-4"><h4 className="font-medium mb-2">Gross Margin Based Commission</h4><p className="text-sm text-muted-foreground">Configuration UI for this model will be here.</p></Card>
+        case 'referral-sales':
+            return <Card className="bg-muted/50 p-4"><h4 className="font-medium mb-2">Referral Commission</h4><p className="text-sm text-muted-foreground">Configuration UI for this model will be here.</p></Card>
+        case 'hybrid':
+            return <Card className="bg-muted/50 p-4"><h4 className="font-medium mb-2">Hybrid Commission</h4><p className="text-sm text-muted-foreground">Configuration UI for this model will be here.</p></Card>
       default:
         return null;
     }
@@ -205,6 +220,8 @@ export default function SettingsPage() {
             planName: '',
             salespeople: [],
             commissionModel: '',
+            flatRate: undefined,
+            slabs: [],
         }
     });
 
@@ -223,6 +240,7 @@ export default function SettingsPage() {
             <Tabs defaultValue="commissions">
                 <TabsList className="mb-4">
                     <TabsTrigger value="commissions">Commission Plans</TabsTrigger>
+                    <TabsTrigger value="configuration">Commission Configuration</TabsTrigger>
                     <TabsTrigger value="roles">Roles &amp; Permissions</TabsTrigger>
                 </TabsList>
                 <TabsContent value="commissions">
@@ -234,126 +252,10 @@ export default function SettingsPage() {
                             Create and manage commission structures for your sales team.
                             </CardDescription>
                         </div>
-                        <Dialog>
-                            <DialogTrigger asChild>
-                            <Button>
-                                <PlusCircle className="mr-2 h-4 w-4" />
-                                Create Plan
-                            </Button>
-                            </DialogTrigger>
-                            <DialogContent className="sm:max-w-3xl">
-                            <DialogHeader>
-                                <DialogTitle>Create a New Commission Plan</DialogTitle>
-                                <DialogDescription>
-                                Define the structure and assign salespeople to this plan.
-                                </DialogDescription>
-                            </DialogHeader>
-                            <Form {...form}>
-                                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                                <FormField
-                                    control={form.control}
-                                    name="planName"
-                                    render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Plan Name</FormLabel>
-                                        <FormControl>
-                                        <Input placeholder="e.g., Q1 High Performers Plan" {...field} />
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                    )}
-                                />
-                                <FormField
-                                    control={form.control}
-                                    name="salespeople"
-                                    render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Assign Salespeople</FormLabel>
-                                        <Select onValueChange={(value) => field.onChange([...(field.value || []), value])} defaultValue="">
-                                        <FormControl>
-                                            <SelectTrigger>
-                                            <SelectValue placeholder="Select salespeople to add to this plan" />
-                                            </SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent>
-                                            {salespeople.map((sp) => (
-                                            <SelectItem key={sp.id} value={sp.id} disabled={field.value?.includes(sp.id)}>
-                                                {sp.name}
-                                            </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                        </Select>
-                                        <div className="flex flex-wrap gap-2 pt-2">
-                                            {field.value.map((id) => {
-                                                const person = salespeople.find(sp => sp.id === id);
-                                                return person ? (
-                                                    <Badge key={id} variant="secondary" className="flex items-center gap-2">
-                                                        {person.name}
-                                                        <Button
-                                                            type="button"
-                                                            variant="ghost"
-                                                            size="icon"
-                                                            className="h-4 w-4"
-                                                            onClick={() => field.onChange(field.value.filter(spId => spId !== id))}
-                                                        >
-                                                            <Trash2 className="h-3 w-3"/>
-                                                        </Button>
-                                                    </Badge>
-                                                ) : null
-                                            })}
-                                        </div>
-                                        <FormMessage />
-                                    </FormItem>
-                                    )}
-                                />
-                                <FormField
-                                    control={form.control}
-                                    name="commissionModel"
-                                    render={({ field }) => (
-                                    <FormItem className="space-y-3">
-                                        <FormLabel>Commission Model</FormLabel>
-                                        <FormControl>
-                                        <RadioGroup
-                                            onValueChange={field.onChange}
-                                            defaultValue={field.value}
-                                            className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4"
-                                        >
-                                            <div>
-                                                <h4 className="font-medium text-sm mb-2">Sales Based Commission</h4>
-                                                {salesBasedCommissions.map((model) => (
-                                                    <FormItem key={model.id} className="flex items-center space-x-3 space-y-0 p-2 rounded-md hover:bg-muted/50">
-                                                        <FormControl>
-                                                            <RadioGroupItem value={model.id} />
-                                                        </FormControl>
-                                                        <FormLabel className="font-normal w-full cursor-pointer">{model.name}</FormLabel>
-                                                    </FormItem>
-                                                ))}
-                                            </div>
-                                            <div>
-                                                <h4 className="font-medium text-sm mb-2">Internal Control Based Commission</h4>
-                                                {internalControlCommissions.map((model) => (
-                                                    <FormItem key={model.id} className="flex items-center space-x-3 space-y-0 p-2 rounded-md hover:bg-muted/50">
-                                                        <FormControl>
-                                                            <RadioGroupItem value={model.id} />
-                                                        </FormControl>
-                                                        <FormLabel className="font-normal w-full cursor-pointer">{model.name}</FormLabel>
-                                                    </FormItem>
-                                                ))}
-                                            </div>
-                                        </RadioGroup>
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                    )}
-                                />
-                                <CommissionModelForm control={form.control} />
-                                <DialogFooter>
-                                    <Button type="submit">Save Plan</Button>
-                                </DialogFooter>
-                                </form>
-                            </Form>
-                            </DialogContent>
-                        </Dialog>
+                        <Button>
+                            <PlusCircle className="mr-2 h-4 w-4" />
+                            Create Plan
+                        </Button>
                         </CardHeader>
                         <CardContent>
                             <Table>
@@ -399,6 +301,120 @@ export default function SettingsPage() {
                             </Table>
                         </CardContent>
                     </Card>
+                </TabsContent>
+                <TabsContent value="configuration">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Create a New Commission Plan</CardTitle>
+                        <CardDescription>Define the structure and assign salespeople to this plan.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Form {...form}>
+                            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                            <FormField
+                                control={form.control}
+                                name="planName"
+                                render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Plan Name</FormLabel>
+                                    <FormControl>
+                                    <Input placeholder="e.g., Q1 High Performers Plan" {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="salespeople"
+                                render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Assign Salespeople</FormLabel>
+                                    <Select onValueChange={(value) => field.onChange([...(field.value || []), value])} defaultValue="">
+                                    <FormControl>
+                                        <SelectTrigger>
+                                        <SelectValue placeholder="Select salespeople to add to this plan" />
+                                        </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        {salespeople.map((sp) => (
+                                        <SelectItem key={sp.id} value={sp.id} disabled={field.value?.includes(sp.id)}>
+                                            {sp.name}
+                                        </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                    </Select>
+                                    <div className="flex flex-wrap gap-2 pt-2">
+                                        {field.value.map((id) => {
+                                            const person = salespeople.find(sp => sp.id === id);
+                                            return person ? (
+                                                <Badge key={id} variant="secondary" className="flex items-center gap-2">
+                                                    {person.name}
+                                                    <Button
+                                                        type="button"
+                                                        variant="ghost"
+                                                        size="icon"
+                                                        className="h-4 w-4"
+                                                        onClick={() => field.onChange(field.value.filter(spId => spId !== id))}
+                                                    >
+                                                        <Trash2 className="h-3 w-3"/>
+                                                    </Button>
+                                                </Badge>
+                                            ) : null
+                                        })}
+                                    </div>
+                                    <FormMessage />
+                                </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="commissionModel"
+                                render={({ field }) => (
+                                <FormItem className="space-y-3">
+                                    <FormLabel>Commission Model</FormLabel>
+                                    <FormControl>
+                                    <RadioGroup
+                                        onValueChange={field.onChange}
+                                        defaultValue={field.value}
+                                        className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4"
+                                    >
+                                        <div>
+                                            <h4 className="font-medium text-sm mb-2">Sales Based Commission</h4>
+                                            {salesBasedCommissions.map((model) => (
+                                                <FormItem key={model.id} className="flex items-center space-x-3 space-y-0 p-2 rounded-md hover:bg-muted/50">
+                                                    <FormControl>
+                                                        <RadioGroupItem value={model.id} />
+                                                    </FormControl>
+                                                    <FormLabel className="font-normal w-full cursor-pointer">{model.name}</FormLabel>
+                                                </FormItem>
+                                            ))}
+                                        </div>
+                                        <div>
+                                            <h4 className="font-medium text-sm mb-2">Internal Control Based Commission</h4>
+                                            {internalControlCommissions.map((model) => (
+                                                <FormItem key={model.id} className="flex items-center space-x-3 space-y-0 p-2 rounded-md hover:bg-muted/50">
+                                                    <FormControl>
+                                                        <RadioGroupItem value={model.id} />
+                                                    </FormControl>
+                                                    <FormLabel className="font-normal w-full cursor-pointer">{model.name}</FormLabel>
+                                                </FormItem>
+                                            ))}
+                                        </div>
+                                    </RadioGroup>
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                                )}
+                            />
+                            <CommissionModelForm control={form.control} />
+                            <CardFooter className="px-0">
+                                <Button type="submit">Save Plan</Button>
+                            </CardFooter>
+                            </form>
+                        </Form>
+                    </CardContent>
+                </Card>
                 </TabsContent>
                 <TabsContent value="roles">
                 <Card>
