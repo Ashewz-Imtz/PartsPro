@@ -5,6 +5,7 @@ export type Salesperson = {
   avatarUrl: string;
   team: string;
   commissionSlab: 'A' | 'B' | 'C';
+  role?: 'Admin' | 'Salesperson';
 };
 
 export type SalesProcessStage = 'Lead' | 'Quotation' | 'Sales Order' | 'Invoice';
