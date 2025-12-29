@@ -25,7 +25,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Search, Plus, Pencil, Trash2, Archive } from 'lucide-react';
+import { Search, Plus, Pencil, Trash2, Archive, AlertTriangle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const inventoryItems = [
@@ -61,6 +61,10 @@ export default function InventoryPage() {
                             className="pl-8 w-48"
                             />
                         </div>
+                        <Button variant="outline">
+                            <AlertTriangle className="mr-2 h-4 w-4 text-destructive" />
+                            Low Stock
+                        </Button>
                         <Button>
                             <Plus className="mr-2 h-4 w-4" />
                             Add Item
