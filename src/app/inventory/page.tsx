@@ -26,7 +26,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Search, Plus, Pencil, Trash2, Archive, AlertTriangle } from 'lucide-react';
+import { Search, Plus, Pencil, Archive, AlertTriangle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useMemo, useState } from 'react';
@@ -169,9 +169,6 @@ export default function InventoryPage() {
                                         <div className="flex justify-end gap-2">
                                             <Button variant="ghost" size="icon" className="h-8 w-8">
                                                 <Pencil className="h-4 w-4" />
-                                            </Button>
-                                            <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
-                                                <Trash2 className="h-4 w-4" />
                                             </Button>
                                         </div>
                                     </TableCell>
