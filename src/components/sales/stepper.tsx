@@ -30,7 +30,7 @@ interface StepperProps {
 
 export function Stepper({ steps, currentStep }: StepperProps) {
   return (
-    <div className="flex items-center justify-between p-4 rounded-lg bg-gray-50">
+    <div className="flex items-center justify-center p-4 rounded-lg bg-gray-50">
       {steps.map((step, index) => {
         const Icon = iconMap[step.icon];
         const isActive = index === currentStep;
@@ -38,7 +38,7 @@ export function Stepper({ steps, currentStep }: StepperProps) {
 
         return (
           <div key={step.title} className="flex items-center">
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center text-center w-24">
               <div
                 className={cn(
                   'w-10 h-10 rounded-full flex items-center justify-center transition-colors',
@@ -53,7 +53,7 @@ export function Stepper({ steps, currentStep }: StepperProps) {
               </div>
               <p
                 className={cn(
-                  'text-xs mt-2 text-center',
+                  'text-xs mt-2',
                   isActive ? 'font-semibold text-primary' : 'text-muted-foreground'
                 )}
               >
@@ -63,7 +63,7 @@ export function Stepper({ steps, currentStep }: StepperProps) {
             {index < steps.length - 1 && (
               <div
                 className={cn(
-                  'flex-1 h-0.5 mx-4',
+                  'w-12 h-0.5 mx-4',
                   isCompleted ? 'bg-green-500' : 'bg-gray-200'
                 )}
               ></div>
