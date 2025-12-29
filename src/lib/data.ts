@@ -46,6 +46,7 @@ const customers: Customer[] = [
 ];
 
 export const getCustomers = () => customers;
+export const getCustomerById = (id: string) => customers.find(c => c.id === id);
 
 export const getSalespeople = () => salespeople;
 
