@@ -47,6 +47,7 @@ const navItems = [
   { href: '/commissions', label: 'Commissions', icon: DollarSign },
   { href: '/customers', label: 'Customers', icon: Contact },
   { href: '/inventory', label: 'Inventory', icon: Warehouse },
+  { href: '/orders', label: 'Orders', icon: ShoppingCart },
 ];
 
 const salesNavItems = [
