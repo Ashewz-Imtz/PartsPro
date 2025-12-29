@@ -70,6 +70,9 @@ const customerFormSchema = z.object({
     deliveryCountry: z.string().optional(),
     deliveryState: z.string().optional(),
     deliveryZip: z.string().optional(),
+    openingBalance: z.number().optional(),
+    paymentTerms: z.string().min(1, 'Payment terms are required.'),
+    creditLimit: z.number().optional(),
   });
   
 
@@ -392,8 +395,65 @@ function AddressDetailsStep({ control, setValue }: { control: any, setValue: any
 
 function FinancialsStep({ control }: { control: any }) {
     return (
-        <div className="space-y-4">
-            <p>Financials Form Fields will go here.</p>
+        <div className="space-y-8">
+            <h3 className="text-lg font-medium text-primary mb-4">Financial Details</h3>
+            <div className="space-y-4">
+                <FormField
+                    control={control}
+                    name="openingBalance"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Opening Balance</FormLabel>
+                            <FormControl>
+                                <div className="relative">
+                                    <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">₹</span>
+                                    <Input type="number" className="pl-8" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} />
+                                </div>
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                <FormField
+                    control={control}
+                    name="paymentTerms"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Payment Terms *</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                    <SelectTrigger>
+                                        <SelectValue placeholder="Select payment terms" />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    <SelectItem value="net-15">Net 15</SelectItem>
+                                    <SelectItem value="net-30">Net 30</SelectItem>
+                                    <SelectItem value="net-60">Net 60</SelectItem>
+                                    <SelectItem value="due-on-receipt">Due on receipt</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                <FormField
+                    control={control}
+                    name="creditLimit"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Credit limit</FormLabel>
+                             <FormControl>
+                                <div className="relative">
+                                    <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">₹</span>
+                                    <Input type="number" className="pl-8" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} />
+                                </div>
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+            </div>
         </div>
     )
 }
@@ -431,6 +491,9 @@ export default function NewCustomerPage() {
         deliveryCountry: 'India',
         deliveryState: 'Kerala',
         deliveryZip: '',
+        openingBalance: 0,
+        paymentTerms: 'net-30',
+        creditLimit: 0,
     },
   });
 
