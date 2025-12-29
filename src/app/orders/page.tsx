@@ -115,10 +115,6 @@ import Link from 'next/link';
                 <h1 className="text-2xl font-semibold">Orders</h1>
                 <p className="text-muted-foreground">Track and manage all customer orders.</p>
             </div>
-            <Button variant="outline">
-                <Download className="mr-2 h-4 w-4" />
-                Export
-            </Button>
           </div>
             <Tabs value={activeTab} onValueChange={setActiveTab}>
                 <TabsList>
