@@ -162,7 +162,6 @@ export default function InvoicesPage() {
                 <Button asChild variant="outline">
                   <Link href="/credit-note">Credit Note</Link>
                 </Button>
-                <Button variant="outline">Other Platform</Button>
               </div>
             </div>
             <Card>
