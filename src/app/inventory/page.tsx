@@ -13,6 +13,7 @@ import {
   CardTitle,
   CardContent,
   CardFooter,
+  CardDescription,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -27,6 +28,8 @@ import {
 import { Checkbox } from '@/components/ui/checkbox';
 import { Search, Plus, Pencil, Trash2, Archive, AlertTriangle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useMemo, useState } from 'react';
 
 const inventoryItems = [
     { name: 'Toyota Camry Air Filter', code: 'TC-AF-001', category: 'Filters', subcategory: 'Air Filters', stock: 210, reserved: 20 },
@@ -41,6 +44,33 @@ const inventoryItems = [
 ];
 
 export default function InventoryPage() {
+    const [selectedCategory, setSelectedCategory] = useState('all');
+    const [selectedSubCategory, setSelectedSubCategory] = useState('all');
+
+    const categories = useMemo(() => ['all', ...Array.from(new Set(inventoryItems.map(item => item.category)))], []);
+    const subCategories = useMemo(() => {
+        const allSubCategories = ['all', ...Array.from(new Set(inventoryItems.map(item => item.subcategory)))];
+        if (selectedCategory === 'all') {
+            return allSubCategories;
+        }
+        const filteredSubs = ['all', ...Array.from(new Set(inventoryItems.filter(item => item.category === selectedCategory).map(item => item.subcategory)))];
+        return filteredSubs;
+    }, [selectedCategory]);
+
+    const filteredItems = useMemo(() => {
+        return inventoryItems.filter(item => {
+            const categoryMatch = selectedCategory === 'all' || item.category === selectedCategory;
+            const subCategoryMatch = selectedSubCategory === 'all' || item.subcategory === selectedSubCategory;
+            return categoryMatch && subCategoryMatch;
+        });
+    }, [selectedCategory, selectedSubCategory]);
+
+    // Reset subcategory filter when category changes
+    const handleCategoryChange = (value: string) => {
+        setSelectedCategory(value);
+        setSelectedSubCategory('all');
+    }
+
   return (
     <SidebarProvider>
       <Sidebar>
@@ -50,25 +80,52 @@ export default function InventoryPage() {
         <Header />
         <main className="p-4 lg:p-6">
             <Card>
-                <CardHeader className="flex flex-row items-center justify-between">
-                    <CardTitle>Inventory Items</CardTitle>
-                    <div className="flex items-center gap-2">
+                <CardHeader>
+                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div>
+                            <CardTitle>Inventory Items</CardTitle>
+                            <CardDescription>Manage and track all items in your inventory.</CardDescription>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Button variant="outline">
+                                <AlertTriangle className="mr-2 h-4 w-4 text-destructive" />
+                                Low Stock
+                            </Button>
+                            <Button>
+                                <Plus className="mr-2 h-4 w-4" />
+                                Add Item
+                            </Button>
+                        </div>
+                    </div>
+                    <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div className="relative">
                             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                             <Input
                             type="search"
                             placeholder="Search Items..."
-                            className="pl-8 w-48"
+                            className="pl-8 w-full"
                             />
                         </div>
-                        <Button variant="outline">
-                            <AlertTriangle className="mr-2 h-4 w-4 text-destructive" />
-                            Low Stock
-                        </Button>
-                        <Button>
-                            <Plus className="mr-2 h-4 w-4" />
-                            Add Item
-                        </Button>
+                        <Select value={selectedCategory} onValueChange={handleCategoryChange}>
+                            <SelectTrigger>
+                                <SelectValue placeholder="Select Category" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {categories.map(category => (
+                                    <SelectItem key={category} value={category}>{category === 'all' ? 'All Categories' : category}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                        <Select value={selectedSubCategory} onValueChange={setSelectedSubCategory}>
+                            <SelectTrigger>
+                                <SelectValue placeholder="Select Sub-Category" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {subCategories.map(subCategory => (
+                                    <SelectItem key={subCategory} value={subCategory}>{subCategory === 'all' ? 'All Sub-Categories' : subCategory}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                     </div>
                 </CardHeader>
                 <CardContent>
@@ -88,7 +145,7 @@ export default function InventoryPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {inventoryItems.map((item, index) => (
+                            {filteredItems.map((item, index) => (
                                 <TableRow key={index}>
                                     <TableCell>
                                         <Checkbox />
@@ -125,7 +182,7 @@ export default function InventoryPage() {
                 </CardContent>
                 <CardFooter className="flex justify-end items-center gap-4">
                     <div className="text-sm text-muted-foreground">
-                        Showing 1 to {inventoryItems.length} of {inventoryItems.length} items
+                        Showing 1 to {filteredItems.length} of {inventoryItems.length} items
                     </div>
                 </CardFooter>
             </Card>
