@@ -73,6 +73,7 @@ const customerFormSchema = z.object({
     openingBalance: z.number().optional(),
     paymentTerms: z.string().min(1, 'Payment terms are required.'),
     creditLimit: z.number().optional(),
+    currency: z.string().optional(),
   });
   
 
@@ -453,6 +454,28 @@ function FinancialsStep({ control }: { control: any }) {
                         </FormItem>
                     )}
                 />
+                <FormField
+                    control={control}
+                    name="currency"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Currency</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                    <SelectTrigger>
+                                        <SelectValue placeholder="Select currency" />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    <SelectItem value="INR">INR (India)</SelectItem>
+                                    <SelectItem value="USD">USD (USA)</SelectItem>
+                                    <SelectItem value="AED">AED (UAE)</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
             </div>
         </div>
     )
@@ -494,6 +517,7 @@ export default function NewCustomerPage() {
         openingBalance: 0,
         paymentTerms: 'net-30',
         creditLimit: 0,
+        currency: 'INR',
     },
   });
 
