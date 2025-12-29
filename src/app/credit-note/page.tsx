@@ -53,7 +53,7 @@ import {
   ArrowDown,
   FileText,
   Pencil,
-  Trash2,
+  Archive,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
@@ -178,8 +178,8 @@ export default function CreditNotePage() {
                             <Button variant="ghost" size="icon" className="h-8 w-8">
                               <Pencil className="h-4 w-4 text-blue-500" />
                             </Button>
-                            <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
-                              <Trash2 className="h-4 w-4" />
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
+                              <Archive className="h-4 w-4" />
                             </Button>
                           </div>
                         </TableCell>
