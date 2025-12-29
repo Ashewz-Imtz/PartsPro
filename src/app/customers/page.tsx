@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -42,7 +43,7 @@ import { Input } from '@/components/ui/input';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Plus, MoreHorizontal, ArrowUpFromLine, ArrowDownToLine, Search, Eye, Pencil, Trash2 } from 'lucide-react';
+import { Plus, MoreHorizontal, ArrowUpFromLine, ArrowDownToLine, Search, Eye, Pencil, Archive } from 'lucide-react';
 import {
     Table,
     TableBody,
@@ -230,8 +231,8 @@ export default function CustomersPage() {
                             <Button variant="ghost" size="icon" className="h-8 w-8">
                                 <Pencil className="h-4 w-4" />
                             </Button>
-                            <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive">
-                                <Trash2 className="h-4 w-4" />
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
+                                <Archive className="h-4 w-4" />
                             </Button>
                         </div>
                       </TableCell>
