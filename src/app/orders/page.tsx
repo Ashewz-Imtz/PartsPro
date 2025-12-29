@@ -32,6 +32,7 @@ import {
   import { MoreHorizontal, Download, Search } from 'lucide-react';
   import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
+import Link from 'next/link';
 
   const orderData = [
     { id: 'ORD-001', customer: 'Global Auto Parts', date: new Date('2025-12-17'), status: 'Quotation', amount: 250.00 },
@@ -148,7 +149,9 @@ import { Input } from '@/components/ui/input';
                             <TableBody>
                                 {filteredOrders.map((order) => (
                                     <TableRow key={order.id}>
-                                        <TableCell className="font-medium">{order.id}</TableCell>
+                                        <TableCell className="font-medium text-primary hover:underline">
+                                            <Link href={`/orders/${order.id}`}>{order.id}</Link>
+                                        </TableCell>
                                         <TableCell>{order.customer}</TableCell>
                                         <TableCell>{format(order.date, 'dd MMM, yyyy')}</TableCell>
                                         <TableCell>AED {order.amount.toFixed(2)}</TableCell>
@@ -166,7 +169,7 @@ import { Input } from '@/components/ui/input';
                                                 </Button>
                                             </DropdownMenuTrigger>
                                             <DropdownMenuContent align="end">
-                                                <DropdownMenuItem>View Order</DropdownMenuItem>
+                                                <DropdownMenuItem><Link href={`/orders/${order.id}`}>View Order</Link></DropdownMenuItem>
                                                 <DropdownMenuItem>Update Status</DropdownMenuItem>
                                                 <DropdownMenuItem className="text-destructive">Cancel Order</DropdownMenuItem>
                                             </DropdownMenuContent>

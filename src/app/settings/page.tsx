@@ -81,7 +81,6 @@ const salesBasedCommissions = [
     { id: 'slab', name: 'Slab / Tier-based Commission' },
     { id: 'target', name: 'Target-based Commission' },
     { id: 'accelerator', name: 'Accelerator Commission' },
-    { id: 'variable', name: 'Target-based Variable Commission' },
     { id: 'inventory', name: 'Inventory-based Sales Commission' },
     { id: 'margin', name: 'Gross Margin (Sales - Cost) Based Commission' },
     { id: 'referral-sales', name: 'Referral Commission' },
@@ -94,7 +93,6 @@ const internalControlCommissions = [
     { id: 'gross-margin-internal', name: 'Gross Margin Commission' },
     { id: 'draw', name: 'Draw Against Commission' },
     { id: 'team', name: 'Team Commission' },
-    { id: 'referral-internal', name: 'Referral Commission (Internal)' },
 ];
 
 const mockPlans = [
