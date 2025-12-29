@@ -114,10 +114,19 @@ function ConditionalFields({ control }: { control: any }) {
                                 </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                <SelectItem value="distributor">Distributor</SelectItem>
-                                <SelectItem value="retailer">Retailer</SelectItem>
-                                <SelectItem value="service-center">Service Center</SelectItem>
-                                <SelectItem value="sole-proprietorship">Sole Proprietorship</SelectItem>
+                                    <SelectItem value="none">None</SelectItem>
+                                    <SelectItem value="private-company">Private Company</SelectItem>
+                                    <SelectItem value="public-company">Public Company</SelectItem>
+                                    <SelectItem value="opc">One Person Company (OPC)</SelectItem>
+                                    <SelectItem value="foreign-company">Foreign Company</SelectItem>
+                                    <SelectItem value="partnership-firm">Partnership Firm</SelectItem>
+                                    <SelectItem value="llp">Limited Liability Partnership (LLP)</SelectItem>
+                                    <SelectItem value="association-of-persons">Association of Persons</SelectItem>
+                                    <SelectItem value="body-of-individuals">Body of Individuals</SelectItem>
+                                    <SelectItem value="huf">Hindu Undivided Family (HUF)</SelectItem>
+                                    <SelectItem value="trusts">Trusts</SelectItem>
+                                    <SelectItem value="government">Government</SelectItem>
+                                    <SelectItem value="sole-proprietorship">Sole proprietorship</SelectItem>
                                 </SelectContent>
                             </Select>
                             <FormMessage />
