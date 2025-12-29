@@ -348,7 +348,7 @@ function AddressDetailsStep({ control, setValue }: { control: any, setValue: any
 
 
     const countries = ['India', 'UAE', 'USA'];
-    const states = {
+    const states: Record<string, string[]> = {
         'India': ['Kerala', 'Maharashtra', 'Karnataka', 'Tamil Nadu'],
         'UAE': ['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman'],
         'USA': ['California', 'New York', 'Texas', 'Florida']
@@ -367,7 +367,7 @@ function AddressDetailsStep({ control, setValue }: { control: any, setValue: any
                     <FormField control={control} name="billingCity" render={({ field }) => ( <FormItem> <FormLabel>City/Town</FormLabel> <FormControl><Input {...field} /></FormControl> <FormMessage /> </FormItem> )} />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <FormField control={control} name="billingCountry" render={({ field }) => ( <FormItem> <FormLabel>Billing Country</FormLabel> <Select onValueChange={field.onChange} defaultValue={field.value}> <FormControl><SelectTrigger><SelectValue placeholder="Select a country" /></SelectTrigger></FormControl> <SelectContent>{countries.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent> </Select> <FormMessage /> </FormItem>)} />
-                        <FormField control={control} name="billingState" render={({ field }) => ( <FormItem> <FormLabel>Billing State</FormLabel> <Select onValueChange={field.onChange} defaultValue={field.value}> <FormControl><SelectTrigger><SelectValue placeholder="Select a state" /></SelectTrigger></FormControl> <SelectContent>{(states[billingCountry as keyof typeof states] || []).map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent> </Select> <FormMessage /> </FormItem>)} />
+                        <FormField control={control} name="billingState" render={({ field }) => ( <FormItem> <FormLabel>Billing State</FormLabel> <Select onValueChange={field.onChange} defaultValue={field.value}> <FormControl><SelectTrigger><SelectValue placeholder="Select a state" /></SelectTrigger></FormControl> <SelectContent>{(states[billingCountry] || []).map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent> </Select> <FormMessage /> </FormItem>)} />
                     </div>
                     <FormField control={control} name="billingZip" render={({ field }) => ( <FormItem> <FormLabel>PIN/ZIP Code</FormLabel> <FormControl><Input {...field} /></FormControl> <FormDescription>Format: 123456</FormDescription> <FormMessage /> </FormItem> )} />
                 </div>
@@ -381,7 +381,7 @@ function AddressDetailsStep({ control, setValue }: { control: any, setValue: any
                     <FormField control={control} name="deliveryCity" render={({ field }) => ( <FormItem> <FormLabel>City/Town</FormLabel> <FormControl><Input {...field} disabled={sameAsBilling} /></FormControl> <FormMessage /> </FormItem> )} />
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <FormField control={control} name="deliveryCountry" render={({ field }) => ( <FormItem> <FormLabel>Delivery Country</FormLabel> <Select onValueChange={field.onChange} value={field.value} disabled={sameAsBilling}> <FormControl><SelectTrigger><SelectValue placeholder="Select a country" /></SelectTrigger></FormControl> <SelectContent>{countries.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent> </Select> <FormMessage /> </FormItem>)} />
-                        <FormField control={control} name="deliveryState" render={({ field }) => ( <FormItem> <FormLabel>Delivery State</FormLabel> <Select onValueChange={field.onChange} value={field.value} disabled={sameAsBilling}> <FormControl><SelectTrigger><SelectValue placeholder="Select a state" /></SelectTrigger></FormControl> <SelectContent>{(states[deliveryCountry as keyof typeof states] || []).map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent> </Select> <FormMessage /> </FormItem>)} />
+                        <FormField control={control} name="deliveryState" render={({ field }) => ( <FormItem> <FormLabel>Delivery State</FormLabel> <Select onValueChange={field.onChange} value={field.value} disabled={sameAsBilling}> <FormControl><SelectTrigger><SelectValue placeholder="Select a state" /></SelectTrigger></FormControl> <SelectContent>{(states[deliveryCountry] || []).map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent> </Select> <FormMessage /> </FormItem>)} />
                     </div>
                     <FormField control={control} name="deliveryZip" render={({ field }) => ( <FormItem> <FormLabel>PIN/ZIP Code</FormLabel> <FormControl><Input {...field} disabled={sameAsBilling} /></FormControl> <FormDescription>Format: 123456</FormDescription> <FormMessage /> </FormItem> )} />
                 </div>
