@@ -30,7 +30,7 @@ interface StepperProps {
 
 export function Stepper({ steps, currentStep }: StepperProps) {
   return (
-    <div className="flex items-center justify-center p-4 rounded-lg bg-gray-50">
+    <div className="flex items-center justify-end p-4 rounded-lg bg-gray-50">
       {steps.map((step, index) => {
         const Icon = iconMap[step.icon];
         const isActive = index === currentStep;
