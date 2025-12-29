@@ -39,7 +39,7 @@ import { Input } from '@/components/ui/input';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Info, User, MapPin, Wallet, ArrowLeft } from 'lucide-react';
+import { Info, User, MapPin, Wallet, ArrowLeft, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { Stepper } from '@/components/sales/stepper';
 import { useEffect, useState } from 'react';
@@ -481,10 +481,72 @@ function FinancialsStep({ control }: { control: any }) {
     )
 }
 
+function SummaryStep({ control }: { control: any }) {
+    const data = useWatch({ control });
+
+    const SummaryItem = ({ label, value }: { label: string, value: any}) => (
+        value ? <div className="flex flex-col"><dt className="text-sm font-medium text-muted-foreground">{label}</dt><dd className="mt-1 text-sm text-foreground">{value}</dd></div> : null
+    );
+
+    return (
+        <div className="space-y-8">
+            <div className="space-y-4">
+                <h3 className="text-lg font-medium text-primary">Customer Details</h3>
+                <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-6">
+                    <SummaryItem label="Customer Type" value={data.customerType} />
+                    {data.customerType === 'business' && <SummaryItem label="Type of Business" value={data.typeOfBusiness} />}
+                    {data.customerType === 'business' && <SummaryItem label="Company Name" value={data.companyName} />}
+                    <SummaryItem label="Display Name" value={data.displayName} />
+                    <SummaryItem label="GST Registered" value={data.isGstRegistered ? 'Yes' : 'No'} />
+                    {data.isGstRegistered && <SummaryItem label="GSTIN" value={data.gstin} />}
+                    <SummaryItem label="PAN" value={data.pan} />
+                    <SummaryItem label="Primary Contact Name" value={data.primaryContactName} />
+                    <SummaryItem label="Contact Number" value={`${data.countryCode} ${data.contactNumber}`} />
+                    <SummaryItem label="Email" value={data.email} />
+                    <SummaryItem label="Website" value={data.website} />
+                </dl>
+            </div>
+            <div className="space-y-4">
+                <h3 className="text-lg font-medium text-primary">Address Details</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 className="font-semibold text-foreground mb-2">Billing Address</h4>
+                        <address className="not-italic text-sm text-muted-foreground">
+                            {data.billingAddress1}<br />
+                            {data.billingAddress2 && <>{data.billingAddress2}<br /></>}
+                            {data.billingCity}, {data.billingState} {data.billingZip}<br />
+                            {data.billingCountry}
+                        </address>
+                    </div>
+                    <div>
+                        <h4 className="font-semibold text-foreground mb-2">Delivery Address</h4>
+                        <address className="not-italic text-sm text-muted-foreground">
+                            {data.deliveryAddress1}<br />
+                            {data.deliveryAddress2 && <>{data.deliveryAddress2}<br /></>}
+                            {data.deliveryCity}, {data.deliveryState} {data.deliveryZip}<br />
+                            {data.deliveryCountry}
+                        </address>
+                    </div>
+                </div>
+            </div>
+             <div className="space-y-4">
+                <h3 className="text-lg font-medium text-primary">Financial Details</h3>
+                <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-6">
+                    <SummaryItem label="Opening Balance" value={data.openingBalance?.toLocaleString(undefined, { style: 'currency', currency: data.currency || 'INR' })} />
+                    <SummaryItem label="Payment Terms" value={data.paymentTerms} />
+                    <SummaryItem label="Credit Limit" value={data.creditLimit?.toLocaleString(undefined, { style: 'currency', currency: data.currency || 'INR' })} />
+                    <SummaryItem label="Currency" value={data.currency} />
+                </dl>
+            </div>
+        </div>
+    )
+}
+
 const steps = [
     { title: 'Customer Details', icon: 'user' },
     { title: 'Address Details', icon: 'map-pin' },
     { title: 'Financials', icon: 'wallet' },
+    { title: 'Summary', icon: 'file-text' },
 ];
 
 export default function NewCustomerPage() {
@@ -534,7 +596,8 @@ export default function NewCustomerPage() {
   const stepComponents = [
       <CustomerDetailsStep control={form.control} />,
       <AddressDetailsStep control={form.control} setValue={form.setValue} />,
-      <FinancialsStep control={form.control} />
+      <FinancialsStep control={form.control} />,
+      <SummaryStep control={form.control} />
   ]
 
   return (
@@ -574,7 +637,7 @@ export default function NewCustomerPage() {
                                         Back
                                         </Button>
                                         <Button type="submit">
-                                            {currentStep === steps.length - 1 ? 'Save' : 'Save and Next'}
+                                            {currentStep === steps.length - 1 ? 'Save Customer' : 'Save and Next'}
                                         </Button>
                                     </CardFooter>
                                 </form>
