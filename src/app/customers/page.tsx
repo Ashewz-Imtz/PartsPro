@@ -24,7 +24,7 @@ import {
     DropdownMenuTrigger,
   } from "@/components/ui/dropdown-menu";
 import { Input } from '@/components/ui/input';
-import { Plus, MoreHorizontal, ArrowUpFromLine, ArrowDownToLine, Search, Eye, Pencil, Archive, Info } from 'lucide-react';
+import { Plus, MoreHorizontal, Search, Eye, Pencil, Archive } from 'lucide-react';
 import {
     Table,
     TableBody,
@@ -52,12 +52,6 @@ export default function CustomersPage() {
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Customer List</CardTitle>
               <div className='flex items-center gap-2'>
-                <Button variant="outline" size="icon">
-                  <ArrowUpFromLine className="h-4 w-4" />
-                </Button>
-                <Button variant="outline" size="icon">
-                  <ArrowDownToLine className="h-4 w-4" />
-                </Button>
                 <div className="relative">
                   <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                   <Input
