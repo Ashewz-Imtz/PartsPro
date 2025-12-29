@@ -17,7 +17,7 @@ import {
   getTopPerformers,
   getRecentSales,
 } from '@/lib/data';
-import { Briefcase, DollarSign, Users } from 'lucide-react';
+import { Briefcase, DollarSign, Users, Shield } from 'lucide-react';
 import { useUser, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, getFirestore } from 'firebase/firestore';
 import { CommissionsOverview } from '@/components/dashboard/commissions-overview';
@@ -78,13 +78,21 @@ export default function Dashboard() {
         <Header />
         <main className="p-4 lg:p-6">
           {adminRole && <CommissionsOverview />}
-          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <StatsCard
               title="Total Revenue"
               value={`AED ${stats.totalRevenue.toLocaleString()}`}
               icon={<DollarSign className="h-4 w-4 text-muted-foreground" />}
               change={stats.revenueChange}
             />
+            {adminRole && (
+              <StatsCard
+                title="Admin Status"
+                value="Enabled"
+                icon={<Shield className="h-4 w-4 text-muted-foreground" />}
+                description="You have full access"
+              />
+            )}
             <StatsCard
               title="Leads"
               value={stats.leads.toString()}
