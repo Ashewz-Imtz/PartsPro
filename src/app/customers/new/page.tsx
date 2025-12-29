@@ -42,7 +42,7 @@ import { z } from 'zod';
 import { Info, User, MapPin, Wallet, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Stepper } from '@/components/sales/stepper';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const customerFormSchema = z.object({
     customerType: z.enum(['business', 'individual']),
@@ -57,6 +57,19 @@ const customerFormSchema = z.object({
     contactNumber: z.string().min(10, 'Enter a 10-digit number.'),
     email: z.string().email('Invalid email address.'),
     website: z.string().url('Invalid URL format.').optional().or(z.literal('')),
+    billingAddress1: z.string().optional(),
+    billingAddress2: z.string().optional(),
+    billingCity: z.string().optional(),
+    billingCountry: z.string().optional(),
+    billingState: z.string().optional(),
+    billingZip: z.string().optional(),
+    sameAsBilling: z.boolean().default(false),
+    deliveryAddress1: z.string().optional(),
+    deliveryAddress2: z.string().optional(),
+    deliveryCity: z.string().optional(),
+    deliveryCountry: z.string().optional(),
+    deliveryState: z.string().optional(),
+    deliveryZip: z.string().optional(),
   });
   
 
@@ -311,10 +324,68 @@ function CustomerDetailsStep({ control }: { control: any }) {
     );
 }
 
-function AddressDetailsStep({ control }: { control: any }) {
+function AddressDetailsStep({ control, setValue }: { control: any, setValue: any }) {
+    const sameAsBilling = useWatch({
+        control,
+        name: 'sameAsBilling',
+    });
+
+    const billingAddress = useWatch({
+        control,
+        name: [ 'billingAddress1', 'billingAddress2', 'billingCity', 'billingCountry', 'billingState', 'billingZip']
+    });
+
+    useEffect(() => {
+        if (sameAsBilling) {
+            setValue('deliveryAddress1', billingAddress[0]);
+            setValue('deliveryAddress2', billingAddress[1]);
+            setValue('deliveryCity', billingAddress[2]);
+            setValue('deliveryCountry', billingAddress[3]);
+            setValue('deliveryState', billingAddress[4]);
+            setValue('deliveryZip', billingAddress[5]);
+        }
+    }, [sameAsBilling, billingAddress, setValue]);
+
+
+    const countries = ['India', 'UAE', 'USA'];
+    const states = {
+        'India': ['Kerala', 'Maharashtra', 'Karnataka', 'Tamil Nadu'],
+        'UAE': ['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman'],
+        'USA': ['California', 'New York', 'Texas', 'Florida']
+    }
+
+    const billingCountry = useWatch({ control, name: 'billingCountry'});
+    const deliveryCountry = useWatch({ control, name: 'deliveryCountry'});
+
     return (
-        <div className="space-y-4">
-            <p>Address Details Form Fields will go here.</p>
+        <div className="space-y-8">
+            <div>
+                <h3 className="text-lg font-medium text-primary mb-4">Billing Address</h3>
+                <div className="space-y-4">
+                    <FormField control={control} name="billingAddress1" render={({ field }) => ( <FormItem> <FormLabel>Address Line 1</FormLabel> <FormControl><Input {...field} /></FormControl> <FormMessage /> </FormItem> )} />
+                    <FormField control={control} name="billingAddress2" render={({ field }) => ( <FormItem> <FormLabel>Address Line 2</FormLabel> <FormControl><Input {...field} /></FormControl> <FormMessage /> </FormItem> )} />
+                    <FormField control={control} name="billingCity" render={({ field }) => ( <FormItem> <FormLabel>City/Town</FormLabel> <FormControl><Input {...field} /></FormControl> <FormMessage /> </FormItem> )} />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <FormField control={control} name="billingCountry" render={({ field }) => ( <FormItem> <FormLabel>Billing Country</FormLabel> <Select onValueChange={field.onChange} defaultValue={field.value}> <FormControl><SelectTrigger><SelectValue placeholder="Select a country" /></SelectTrigger></FormControl> <SelectContent>{countries.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent> </Select> <FormMessage /> </FormItem>)} />
+                        <FormField control={control} name="billingState" render={({ field }) => ( <FormItem> <FormLabel>Billing State</FormLabel> <Select onValueChange={field.onChange} defaultValue={field.value}> <FormControl><SelectTrigger><SelectValue placeholder="Select a state" /></SelectTrigger></FormControl> <SelectContent>{(states[billingCountry as keyof typeof states] || []).map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent> </Select> <FormMessage /> </FormItem>)} />
+                    </div>
+                    <FormField control={control} name="billingZip" render={({ field }) => ( <FormItem> <FormLabel>PIN/ZIP Code</FormLabel> <FormControl><Input {...field} /></FormControl> <FormDescription>Format: 123456</FormDescription> <FormMessage /> </FormItem> )} />
+                </div>
+            </div>
+            <div>
+                <h3 className="text-lg font-medium text-primary mb-4">Delivery Address</h3>
+                <div className="space-y-4">
+                    <FormField control={control} name="sameAsBilling" render={({ field }) => ( <FormItem className="flex flex-row items-center space-x-2 space-y-0"> <FormControl><Switch checked={field.value} onCheckedChange={field.onChange} /></FormControl> <FormLabel className="font-normal">Same as billing address</FormLabel> </FormItem> )} />
+                    <FormField control={control} name="deliveryAddress1" render={({ field }) => ( <FormItem> <FormLabel>Address Line 1</FormLabel> <FormControl><Input {...field} disabled={sameAsBilling} /></FormControl> <FormMessage /> </FormItem> )} />
+                    <FormField control={control} name="deliveryAddress2" render={({ field }) => ( <FormItem> <FormLabel>Address Line 2</FormLabel> <FormControl><Input {...field} disabled={sameAsBilling} /></FormControl> <FormMessage /> </FormItem> )} />
+                    <FormField control={control} name="deliveryCity" render={({ field }) => ( <FormItem> <FormLabel>City/Town</FormLabel> <FormControl><Input {...field} disabled={sameAsBilling} /></FormControl> <FormMessage /> </FormItem> )} />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <FormField control={control} name="deliveryCountry" render={({ field }) => ( <FormItem> <FormLabel>Delivery Country</FormLabel> <Select onValueChange={field.onChange} value={field.value} disabled={sameAsBilling}> <FormControl><SelectTrigger><SelectValue placeholder="Select a country" /></SelectTrigger></FormControl> <SelectContent>{countries.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent> </Select> <FormMessage /> </FormItem>)} />
+                        <FormField control={control} name="deliveryState" render={({ field }) => ( <FormItem> <FormLabel>Delivery State</FormLabel> <Select onValueChange={field.onChange} value={field.value} disabled={sameAsBilling}> <FormControl><SelectTrigger><SelectValue placeholder="Select a state" /></SelectTrigger></FormControl> <SelectContent>{(states[deliveryCountry as keyof typeof states] || []).map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent> </Select> <FormMessage /> </FormItem>)} />
+                    </div>
+                    <FormField control={control} name="deliveryZip" render={({ field }) => ( <FormItem> <FormLabel>PIN/ZIP Code</FormLabel> <FormControl><Input {...field} disabled={sameAsBilling} /></FormControl> <FormDescription>Format: 123456</FormDescription> <FormMessage /> </FormItem> )} />
+                </div>
+            </div>
         </div>
     )
 }
@@ -347,6 +418,19 @@ export default function NewCustomerPage() {
         contactNumber: '',
         email: '',
         website: '',
+        billingAddress1: '',
+        billingAddress2: '',
+        billingCity: '',
+        billingCountry: 'India',
+        billingState: 'Kerala',
+        billingZip: '',
+        sameAsBilling: false,
+        deliveryAddress1: '',
+        deliveryAddress2: '',
+        deliveryCity: '',
+        deliveryCountry: 'India',
+        deliveryState: 'Kerala',
+        deliveryZip: '',
     },
   });
 
@@ -362,7 +446,7 @@ export default function NewCustomerPage() {
 
   const stepComponents = [
       <CustomerDetailsStep control={form.control} />,
-      <AddressDetailsStep control={form.control} />,
+      <AddressDetailsStep control={form.control} setValue={form.setValue} />,
       <FinancialsStep control={form.control} />
   ]
 
@@ -417,3 +501,5 @@ export default function NewCustomerPage() {
     </SidebarProvider>
   );
 }
+
+    
