@@ -22,6 +22,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Car } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -29,6 +30,7 @@ export default function LoginPage() {
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const { toast } = useToast();
 
   if (isUserLoading) {
     return (
@@ -43,11 +45,33 @@ export default function LoginPage() {
     return null;
   }
 
+  const validateFields = () => {
+    if (!email || !password) {
+      toast({
+        variant: 'destructive',
+        title: 'Missing fields',
+        description: 'Please enter both email and password.',
+      });
+      return false;
+    }
+    if (password.length < 6) {
+      toast({
+        variant: 'destructive',
+        title: 'Invalid password',
+        description: 'Password must be at least 6 characters long.',
+      });
+      return false;
+    }
+    return true;
+  };
+
   const handleEmailSignIn = () => {
+    if (!validateFields()) return;
     initiateEmailSignIn(auth, email, password);
   };
 
   const handleEmailSignUp = () => {
+    if (!validateFields()) return;
     initiateEmailSignUp(auth, email, password);
   };
 
