@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -46,7 +47,6 @@ const navItems = [
   { href: '/commissions', label: 'Commissions', icon: DollarSign },
   { href: '/customers', label: 'Customers', icon: Contact },
   { href: '/inventory', label: 'Inventory', icon: Warehouse },
-  { href: '/leads', label: 'Leads', icon: Briefcase, badge: '24' },
 ];
 
 const salesNavItems = [
@@ -100,38 +100,6 @@ export function SidebarNav() {
                     </SidebarMenuButton>
                 </Link>
             </SidebarMenuItem>
-          <Collapsible open={isSalesOpen} onOpenChange={setIsSalesOpen}>
-            <SidebarMenuItem>
-                <CollapsibleTrigger asChild>
-                    <SidebarMenuButton>
-                        <ShoppingCart />
-                        <span>Sales Orders</span>
-                        <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${isSalesOpen ? 'rotate-180' : ''}`} />
-                    </SidebarMenuButton>
-                </CollapsibleTrigger>
-            </SidebarMenuItem>
-            <CollapsibleContent>
-                <SidebarMenuSub>
-                    {salesNavItems.map((item) => (
-                         <SidebarMenuSubItem key={item.href}>
-                            <Link href={item.href} passHref>
-                                <SidebarMenuSubButton asChild isActive={pathname === item.href}>
-                                    <span className="flex items-center gap-2">
-                                        <item.icon />
-                                        <span>{item.label}</span>
-                                        {item.badge && (
-                                            <Badge variant="secondary" className="ml-auto">
-                                            {item.badge}
-                                            </Badge>
-                                        )}
-                                    </span>
-                                </SidebarMenuSubButton>
-                            </Link>
-                         </SidebarMenuSubItem>
-                    ))}
-                </SidebarMenuSub>
-            </CollapsibleContent>
-          </Collapsible>
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
