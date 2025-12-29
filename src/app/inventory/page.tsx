@@ -29,15 +29,15 @@ import { Search, Plus, Pencil, Trash2, Archive, AlertTriangle } from 'lucide-rea
 import { Badge } from '@/components/ui/badge';
 
 const inventoryItems = [
-    { name: 'Toyota Camry Air Filter', code: 'TC-AF-001', category: 'Filters', stock: 210, reserved: 20 },
-    { name: 'Honda Civic Brake Pads', code: 'HC-BP-002', category: 'Brakes', stock: 180, reserved: 45 },
-    { name: 'Ford F-150 Oil Filter', code: 'FF-OF-003', category: 'Engine', stock: 350, reserved: 10 },
-    { name: 'Nissan Altima Spark Plug', code: 'NA-SP-004', category: 'Ignition', stock: 450, reserved: 100 },
-    { name: 'BMW 3-Series Battery', code: 'B3-BT-005', category: 'Electrical', stock: 95, reserved: 5 },
-    { name: 'Mercedes C-Class Headlight', code: 'MC-HL-006', category: 'Lighting', stock: 75, reserved: 15 },
-    { name: 'Audi A4 Wiper Blade', code: 'A4-WB-007', category: 'Wipers', stock: 150, reserved: 25 },
-    { name: 'Jeep Wrangler Alternator', code: 'JW-ALT-008', category: 'Electrical', stock: 60, reserved: 8 },
-    { name: 'Land Rover Discovery Radiator', code: 'LRD-RAD-009', category: 'Cooling', stock: 40, reserved: 2 },
+    { name: 'Toyota Camry Air Filter', code: 'TC-AF-001', category: 'Filters', subcategory: 'Air Filters', stock: 210, reserved: 20 },
+    { name: 'Honda Civic Brake Pads', code: 'HC-BP-002', category: 'Brakes', subcategory: 'Brake Pads', stock: 180, reserved: 45 },
+    { name: 'Ford F-150 Oil Filter', code: 'FF-OF-003', category: 'Engine', subcategory: 'Oil Filters', stock: 350, reserved: 10 },
+    { name: 'Nissan Altima Spark Plug', code: 'NA-SP-004', category: 'Ignition', subcategory: 'Spark Plugs', stock: 450, reserved: 100 },
+    { name: 'BMW 3-Series Battery', code: 'B3-BT-005', category: 'Electrical', subcategory: 'Batteries', stock: 95, reserved: 5 },
+    { name: 'Mercedes C-Class Headlight', code: 'MC-HL-006', category: 'Lighting', subcategory: 'Headlights', stock: 75, reserved: 15 },
+    { name: 'Audi A4 Wiper Blade', code: 'A4-WB-007', category: 'Wipers', subcategory: 'Wiper Blades', stock: 150, reserved: 25 },
+    { name: 'Jeep Wrangler Alternator', code: 'JW-ALT-008', category: 'Electrical', subcategory: 'Alternators', stock: 60, reserved: 8 },
+    { name: 'Land Rover Discovery Radiator', code: 'LRD-RAD-009', category: 'Cooling', subcategory: 'Radiators', stock: 40, reserved: 2 },
 ];
 
 export default function InventoryPage() {
@@ -81,6 +81,7 @@ export default function InventoryPage() {
                                 <TableHead>Item Name</TableHead>
                                 <TableHead>Item Code</TableHead>
                                 <TableHead>Category</TableHead>
+                                <TableHead>Sub-Category</TableHead>
                                 <TableHead className="text-right">Stock</TableHead>
                                 <TableHead className="text-right">Reserved</TableHead>
                                 <TableHead className="text-right">Actions</TableHead>
@@ -96,6 +97,9 @@ export default function InventoryPage() {
                                     <TableCell>{item.code}</TableCell>
                                     <TableCell>
                                         <Badge variant="outline">{item.category}</Badge>
+                                    </TableCell>
+                                    <TableCell>
+                                        <Badge variant="secondary">{item.subcategory}</Badge>
                                     </TableCell>
                                     <TableCell className="text-right">{item.stock}</TableCell>
                                     <TableCell className="text-right">
