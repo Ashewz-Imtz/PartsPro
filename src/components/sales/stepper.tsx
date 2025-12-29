@@ -26,9 +26,10 @@ const iconMap: { [key: string]: React.ElementType } = {
 interface StepperProps {
   steps: { title: string; icon: string }[];
   currentStep: number;
+  setCurrentStep: (step: number) => void;
 }
 
-export function Stepper({ steps, currentStep }: StepperProps) {
+export function Stepper({ steps, currentStep, setCurrentStep }: StepperProps) {
   return (
     <div className="flex items-center justify-end p-4 rounded-lg bg-gray-50">
       {steps.map((step, index) => {
@@ -38,7 +39,10 @@ export function Stepper({ steps, currentStep }: StepperProps) {
 
         return (
           <div key={step.title} className="flex items-center">
-            <div className="flex flex-col items-center text-center w-24">
+            <button
+              onClick={() => setCurrentStep(index)}
+              className="flex flex-col items-center text-center w-24 focus:outline-none focus:ring-2 focus:ring-primary/50 rounded-md p-1"
+            >
               <div
                 className={cn(
                   'w-10 h-10 rounded-full flex items-center justify-center transition-colors',
@@ -59,7 +63,7 @@ export function Stepper({ steps, currentStep }: StepperProps) {
               >
                 {step.title}
               </p>
-            </div>
+            </button>
             {index < steps.length - 1 && (
               <div
                 className={cn(

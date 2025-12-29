@@ -468,7 +468,7 @@ export default function NewCustomerPage() {
                     </Button>
                 </CardHeader>
                 <CardContent>
-                    <Stepper steps={steps} currentStep={currentStep} />
+                    <Stepper steps={steps} currentStep={currentStep} setCurrentStep={setCurrentStep} />
                     <Card className="mt-8">
                         <CardHeader>
                             <CardTitle>{steps[currentStep].title}</CardTitle>
