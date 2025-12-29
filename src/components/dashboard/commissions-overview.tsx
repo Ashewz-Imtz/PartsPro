@@ -1,4 +1,3 @@
-
 'use client';
 import {
   Card,
@@ -56,4 +55,3 @@ export function CommissionsOverview() {
     </Card>
   );
 }
-
