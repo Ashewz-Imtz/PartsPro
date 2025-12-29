@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import {
     SidebarProvider,
     Sidebar,
@@ -24,11 +25,13 @@ import {
     TableHeader,
     TableRow,
   } from '@/components/ui/table';
+  import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
   import { Badge } from '@/components/ui/badge';
   import { Button } from '@/components/ui/button';
   import { format } from 'date-fns';
-  import { MoreHorizontal, Download } from 'lucide-react';
+  import { MoreHorizontal, Download, Search } from 'lucide-react';
   import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Input } from '@/components/ui/input';
 
   const orderData = [
     { id: 'ORD-001', customer: 'Global Auto Parts', date: new Date('2025-12-17'), status: 'Quotation', amount: 250.00 },
@@ -83,8 +86,21 @@ import {
     'Credit Note Issued': 'bg-gray-100 text-gray-800',
     'Cancelled': 'bg-red-100 text-red-800',
   }
+
+  const statusGroups = {
+    open: ['Quotation', 'Order Confirmed', 'Back Order', 'Pending / On Hold', 'Packed', 'Payment Pending'],
+    fulfilled: ['Dispatched', 'Delivered', 'Invoices Sent', 'Payment Received', 'Replacement', 'Warranty Claim', 'Credit Note Issued'],
+    cancelled: ['Cancelled', 'Returned'],
+  }
   
   export default function OrdersPage() {
+    const [activeTab, setActiveTab] = useState('all');
+
+    const filteredOrders = orderData.filter(order => {
+        if (activeTab === 'all') return true;
+        return statusGroups[activeTab as keyof typeof statusGroups]?.includes(order.status);
+    })
+
     return (
       <SidebarProvider>
         <Sidebar>
@@ -93,67 +109,81 @@ import {
         <SidebarInset>
           <Header />
           <main className="p-4 lg:p-6">
-            <Card>
-                <CardHeader className="flex flex-row items-center justify-between">
-                    <div>
-                        <CardTitle>Orders</CardTitle>
-                        <CardDescription>Track and manage all customer orders.</CardDescription>
-                    </div>
-                    <Button variant="outline">
-                        <Download className="mr-2 h-4 w-4" />
-                        Export
-                    </Button>
-                </CardHeader>
-                <CardContent>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Order ID</TableHead>
-                                <TableHead>Customer</TableHead>
-                                <TableHead>Date</TableHead>
-                                <TableHead>Amount</TableHead>
-                                <TableHead>Status</TableHead>
-                                <TableHead className="text-right">Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {orderData.map((order) => (
-                                <TableRow key={order.id}>
-                                    <TableCell className="font-medium">{order.id}</TableCell>
-                                    <TableCell>{order.customer}</TableCell>
-                                    <TableCell>{format(order.date, 'dd MMM, yyyy')}</TableCell>
-                                    <TableCell>AED {order.amount.toFixed(2)}</TableCell>
-                                    <TableCell>
-                                        <Badge variant={statusVariant[order.status]} className={statusColor[order.status]}>
-                                            {order.status}
-                                        </Badge>
-                                    </TableCell>
-                                    <TableCell className="text-right">
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger asChild>
-                                            <Button variant="ghost" className="h-8 w-8 p-0">
-                                            <span className="sr-only">Open menu</span>
-                                            <MoreHorizontal className="h-4 w-4" />
-                                            </Button>
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent align="end">
-                                            <DropdownMenuItem>View Order</DropdownMenuItem>
-                                            <DropdownMenuItem>Update Status</DropdownMenuItem>
-                                            <DropdownMenuItem className="text-destructive">Cancel Order</DropdownMenuItem>
-                                        </DropdownMenuContent>
-                                    </DropdownMenu>
-                                    </TableCell>
+          <div className='flex items-center justify-between mb-4'>
+            <div>
+                <h1 className="text-2xl font-semibold">Orders</h1>
+                <p className="text-muted-foreground">Track and manage all customer orders.</p>
+            </div>
+            <Button variant="outline">
+                <Download className="mr-2 h-4 w-4" />
+                Export
+            </Button>
+          </div>
+            <Tabs value={activeTab} onValueChange={setActiveTab}>
+                <TabsList>
+                    <TabsTrigger value="all">All Orders</TabsTrigger>
+                    <TabsTrigger value="open">Open</TabsTrigger>
+                    <TabsTrigger value="fulfilled">Fulfilled</TabsTrigger>
+                    <TabsTrigger value="cancelled">Cancelled & Returned</TabsTrigger>
+                </TabsList>
+                <Card className="mt-4">
+                    <CardHeader>
+                        <div className="relative">
+                            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                            <Input placeholder="Search orders..." className="pl-8 w-full md:w-1/3" />
+                        </div>
+                    </CardHeader>
+                    <CardContent>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Order ID</TableHead>
+                                    <TableHead>Customer</TableHead>
+                                    <TableHead>Date</TableHead>
+                                    <TableHead>Amount</TableHead>
+                                    <TableHead>Status</TableHead>
+                                    <TableHead className="text-right">Actions</TableHead>
                                 </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                </CardContent>
-                <CardFooter>
-                    <div className="text-xs text-muted-foreground">
-                        Showing <strong>1-{orderData.length}</strong> of <strong>{orderData.length}</strong> orders
-                    </div>
-                </CardFooter>
-            </Card>
+                            </TableHeader>
+                            <TableBody>
+                                {filteredOrders.map((order) => (
+                                    <TableRow key={order.id}>
+                                        <TableCell className="font-medium">{order.id}</TableCell>
+                                        <TableCell>{order.customer}</TableCell>
+                                        <TableCell>{format(order.date, 'dd MMM, yyyy')}</TableCell>
+                                        <TableCell>AED {order.amount.toFixed(2)}</TableCell>
+                                        <TableCell>
+                                            <Badge variant={statusVariant[order.status]} className={statusColor[order.status]}>
+                                                {order.status}
+                                            </Badge>
+                                        </TableCell>
+                                        <TableCell className="text-right">
+                                        <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                                <Button variant="ghost" className="h-8 w-8 p-0">
+                                                <span className="sr-only">Open menu</span>
+                                                <MoreHorizontal className="h-4 w-4" />
+                                                </Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent align="end">
+                                                <DropdownMenuItem>View Order</DropdownMenuItem>
+                                                <DropdownMenuItem>Update Status</DropdownMenuItem>
+                                                <DropdownMenuItem className="text-destructive">Cancel Order</DropdownMenuItem>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                        </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                    <CardFooter>
+                        <div className="text-xs text-muted-foreground">
+                            Showing <strong>1-{filteredOrders.length}</strong> of <strong>{orderData.length}</strong> orders
+                        </div>
+                    </CardFooter>
+                </Card>
+            </Tabs>
           </main>
         </SidebarInset>
       </SidebarProvider>
