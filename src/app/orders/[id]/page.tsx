@@ -36,6 +36,7 @@ import {
 } from '@/components/ui/table';
 import { ActivityTimeline } from '@/components/orders/activity-timeline';
 import { QRCodeDisplay } from '@/components/orders/qr-code-display';
+import { useEffect, useState } from 'react';
 
 const orderDetails = {
   id: 'ORD-002',
@@ -99,10 +100,14 @@ const statusColor: { [key: string]: string } = {
 };
 
 export default function OrderDetailPage({ params }: { params: { id: string } }) {
-  const orderUrl =
-    typeof window !== 'undefined'
-      ? `${window.location.origin}/orders/${params.id}`
-      : '';
+  const [orderUrl, setOrderUrl] = useState('');
+
+  useEffect(() => {
+    // This code runs only on the client, after the component has mounted.
+    // This prevents a hydration mismatch error.
+    setOrderUrl(`${window.location.origin}/orders/${params.id}`);
+  }, [params.id]);
+
 
   return (
     <SidebarProvider>
@@ -208,7 +213,7 @@ export default function OrderDetailPage({ params }: { params: { id: string } }) 
               </div>
             </div>
             <div className="space-y-6">
-              <QRCodeDisplay value={orderUrl} />
+              {orderUrl && <QRCodeDisplay value={orderUrl} />}
               <ActivityTimeline activities={orderDetails.timeline} />
             </div>
           </div>

@@ -1,0 +1,13 @@
+diff --git a/node_modules/qrcode.react/package.json b/node_modules/qrcode.react/package.json
+index 5a5a1f3..1a67556 100644
+--- a/node_modules/qrcode.react/package.json
++++ b/node_modules/qrcode.react/package.json
+@@ -20,6 +20,6 @@
+   },
+   "peerDependencies": {
+-    "react": "^16.8.0 || ^17.0.0 || ^18.0.0"
++    "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+   },
+   "dependencies": {
+     "qr.js": "^0.0.0"
+
