@@ -39,8 +39,10 @@ import { Input } from '@/components/ui/input';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Info } from 'lucide-react';
+import { Info, User, MapPin, Wallet, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
+import { Stepper } from '@/components/sales/stepper';
+import { useState } from 'react';
 
 const customerFormSchema = z.object({
     customerType: z.enum(['business', 'individual']),
@@ -60,45 +62,50 @@ const customerFormSchema = z.object({
 
 type CustomerFormValues = z.infer<typeof customerFormSchema>;
 
-function GstSection({ control }: { control: any }) {
-    const isGstRegistered = useWatch({
-        control,
-        name: 'isGstRegistered',
-    });
-
-    if (!isGstRegistered) {
-        return null;
-    }
-
-    return (
-        <FormField
-            control={control}
-            name="gstin"
-            render={({ field }) => (
-                <FormItem>
-                <FormLabel>GSTIN *</FormLabel>
-                <div className="relative">
-                    <FormControl>
-                        <Input {...field} placeholder="32" />
-                    </FormControl>
-                    <Info className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                </div>
-                <FormDescription>State will auto-pick from 1st 2 digits</FormDescription>
-                <FormMessage />
-                </FormItem>
-            )}
-        />
-    )
-}
-
-function ConditionalFields({ control }: { control: any }) {
+function CustomerDetailsStep({ control }: { control: any }) {
     const customerType = useWatch({
         control,
         name: 'customerType',
     });
 
+    const isGstRegistered = useWatch({
+        control,
+        name: 'isGstRegistered',
+    });
+
     return (
-        <>
+        <div className="space-y-8">
+            <FormField
+                control={control}
+                name="customerType"
+                render={({ field }) => (
+                    <FormItem className="space-y-3">
+                    <FormLabel>Customer Type *</FormLabel>
+                    <FormControl>
+                        <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                        className="flex items-center space-x-4"
+                        >
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                            <FormControl>
+                            <RadioGroupItem value="business" />
+                            </FormControl>
+                            <FormLabel className="font-normal">Business</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                            <FormControl>
+                            <RadioGroupItem value="individual" />
+                            </FormControl>
+                            <FormLabel className="font-normal">Individual</FormLabel>
+                        </FormItem>
+                        </RadioGroup>
+                    </FormControl>
+                    <FormMessage />
+                    </FormItem>
+                )}
+            />
+
             {customerType === 'business' && (
                 <>
                     <FormField
@@ -179,7 +186,25 @@ function ConditionalFields({ control }: { control: any }) {
                         </FormItem>
                     )}
                 />
-                <GstSection control={control} />
+                {isGstRegistered && (
+                    <FormField
+                        control={control}
+                        name="gstin"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>GSTIN *</FormLabel>
+                            <div className="relative">
+                                <FormControl>
+                                    <Input {...field} placeholder="32" />
+                                </FormControl>
+                                <Info className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            </div>
+                            <FormDescription>State will auto-pick from 1st 2 digits</FormDescription>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                )}
                 <FormField
                     control={control}
                     name="pan"
@@ -198,11 +223,118 @@ function ConditionalFields({ control }: { control: any }) {
                     )}
                 />
             </div>
-        </>
+            <div>
+                <h3 className="text-lg font-medium text-primary mb-4">Primary Contact</h3>
+                <div className="space-y-4">
+                    <FormField
+                        control={control}
+                        name="primaryContactName"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Name</FormLabel>
+                            <FormControl>
+                                <Input {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <FormField
+                            control={control}
+                            name="countryCode"
+                            render={({ field }) => (
+                                <FormItem className="md:col-span-1">
+                                <FormLabel>Code</FormLabel>
+                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                    <FormControl>
+                                    <SelectTrigger>
+                                        <SelectValue />
+                                    </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                    <SelectItem value="+91">+91 (India)</SelectItem>
+                                    <SelectItem value="+971">+971 (UAE)</SelectItem>
+                                    <SelectItem value="+1">+1 (USA)</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                            <FormField
+                            control={control}
+                            name="contactNumber"
+                            render={({ field }) => (
+                                <FormItem className="md:col-span-2">
+                                <FormLabel>Contact No.</FormLabel>
+                                <FormControl>
+                                    <Input type="tel" {...field} />
+                                </FormControl>
+                                <FormDescription>Enter 10-digit number</FormDescription>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                    </div>
+                    <FormField
+                        control={control}
+                        name="email"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>E-mail</FormLabel>
+                            <FormControl>
+                                <Input type="email" {...field} />
+                            </FormControl>
+                            <FormDescription>Format: contact@example.com</FormDescription>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={control}
+                        name="website"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Website</FormLabel>
+                            <FormControl>
+                                <Input {...field} />
+                            </FormControl>
+                            <FormDescription>Format: www.example.com</FormDescription>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                </div>
+            </div>
+        </div>
     );
 }
 
+function AddressDetailsStep({ control }: { control: any }) {
+    return (
+        <div className="space-y-4">
+            <p>Address Details Form Fields will go here.</p>
+        </div>
+    )
+}
+
+function FinancialsStep({ control }: { control: any }) {
+    return (
+        <div className="space-y-4">
+            <p>Financials Form Fields will go here.</p>
+        </div>
+    )
+}
+
+const steps = [
+    { title: 'Customer Details', icon: 'user' },
+    { title: 'Address Details', icon: 'map-pin' },
+    { title: 'Financials', icon: 'wallet' },
+];
+
 export default function NewCustomerPage() {
+    const [currentStep, setCurrentStep] = useState(0);
   const form = useForm<CustomerFormValues>({
     resolver: zodResolver(customerFormSchema),
     defaultValues: {
@@ -220,7 +352,19 @@ export default function NewCustomerPage() {
 
   function onSubmit(data: CustomerFormValues) {
     console.log(data);
+    if (currentStep < steps.length - 1) {
+        setCurrentStep(currentStep + 1);
+    } else {
+        // Handle final submission
+        alert("Customer created!");
+    }
   }
+
+  const stepComponents = [
+      <CustomerDetailsStep control={form.control} />,
+      <AddressDetailsStep control={form.control} />,
+      <FinancialsStep control={form.control} />
+  ]
 
   return (
     <SidebarProvider>
@@ -229,144 +373,43 @@ export default function NewCustomerPage() {
       </Sidebar>
       <SidebarInset>
         <Header />
-        <main className="p-4 lg:p-6">
-            <Card className="max-w-3xl mx-auto">
-                <CardHeader>
+        <main className="p-4 lg:p-6 bg-gray-50/50 min-h-screen">
+            <Card className="max-w-4xl mx-auto">
+                <CardHeader className="flex flex-row items-center justify-between">
                     <CardTitle>Create New Customer</CardTitle>
-                    <CardDescription>Enter the details of the new customer below.</CardDescription>
+                    <Button variant="ghost" size="icon" asChild>
+                        <Link href="/customers">
+                        <ArrowLeft className="h-4 w-4" />
+                        </Link>
+                    </Button>
                 </CardHeader>
                 <CardContent>
-                <Form {...form}>
-                    <form
-                    onSubmit={form.handleSubmit(onSubmit)}
-                    className="space-y-8 p-1"
-                    >
-                    <FormField
-                        control={form.control}
-                        name="customerType"
-                        render={({ field }) => (
-                            <FormItem className="space-y-3">
-                            <FormLabel>Customer Type *</FormLabel>
-                            <FormControl>
-                                <RadioGroup
-                                onValueChange={field.onChange}
-                                defaultValue={field.value}
-                                className="flex items-center space-x-4"
-                                >
-                                <FormItem className="flex items-center space-x-2 space-y-0">
-                                    <FormControl>
-                                    <RadioGroupItem value="business" />
-                                    </FormControl>
-                                    <FormLabel className="font-normal">Business</FormLabel>
-                                </FormItem>
-                                <FormItem className="flex items-center space-x-2 space-y-0">
-                                    <FormControl>
-                                    <RadioGroupItem value="individual" />
-                                    </FormControl>
-                                    <FormLabel className="font-normal">Individual</FormLabel>
-                                </FormItem>
-                                </RadioGroup>
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-                    
-                    <ConditionalFields control={form.control} />
-                    
-                    <div>
-                        <h3 className="text-lg font-medium text-primary mb-4">Primary Contact</h3>
-                        <div className="space-y-4">
-                            <FormField
-                                control={form.control}
-                                name="primaryContactName"
-                                render={({ field }) => (
-                                    <FormItem>
-                                    <FormLabel>Name</FormLabel>
-                                    <FormControl>
-                                        <Input {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                <FormField
-                                    control={form.control}
-                                    name="countryCode"
-                                    render={({ field }) => (
-                                        <FormItem className="md:col-span-1">
-                                        <FormLabel>Code</FormLabel>
-                                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                            <FormControl>
-                                            <SelectTrigger>
-                                                <SelectValue />
-                                            </SelectTrigger>
-                                            </FormControl>
-                                            <SelectContent>
-                                            <SelectItem value="+91">+91 (India)</SelectItem>
-                                            <SelectItem value="+971">+971 (UAE)</SelectItem>
-                                            <SelectItem value="+1">+1 (USA)</SelectItem>
-                                            </SelectContent>
-                                        </Select>
-                                        <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                                    <FormField
-                                    control={form.control}
-                                    name="contactNumber"
-                                    render={({ field }) => (
-                                        <FormItem className="md:col-span-2">
-                                        <FormLabel>Contact No.</FormLabel>
-                                        <FormControl>
-                                            <Input type="tel" {...field} />
-                                        </FormControl>
-                                        <FormDescription>Enter 10-digit number</FormDescription>
-                                        <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                            </div>
-                            <FormField
-                                control={form.control}
-                                name="email"
-                                render={({ field }) => (
-                                    <FormItem>
-                                    <FormLabel>E-mail</FormLabel>
-                                    <FormControl>
-                                        <Input type="email" {...field} />
-                                    </FormControl>
-                                    <FormDescription>Format: contact@example.com</FormDescription>
-                                    <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-                            <FormField
-                                control={form.control}
-                                name="website"
-                                render={({ field }) => (
-                                    <FormItem>
-                                    <FormLabel>Website</FormLabel>
-                                    <FormControl>
-                                        <Input {...field} />
-                                    </FormControl>
-                                    <FormDescription>Format: www.example.com</FormDescription>
-                                    <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-                        </div>
-                    </div>
-
-                    <CardFooter className="pt-8 px-0 flex justify-end gap-2">
-                        <Button type="button" variant="ghost" asChild>
-                            <Link href="/customers">Back</Link>
-                        </Button>
-                        <Button type="submit" className="bg-green-600 hover:bg-green-700">Save and Next</Button>
-                    </CardFooter>
-                    </form>
-                </Form>
+                    <Stepper steps={steps} currentStep={currentStep} />
+                    <Card className="mt-8">
+                        <CardHeader>
+                            <CardTitle>{steps[currentStep].title}</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <Form {...form}>
+                                <form onSubmit={form.handleSubmit(onSubmit)}>
+                                    {stepComponents[currentStep]}
+                                    <CardFooter className="px-0 pt-8 flex justify-between">
+                                        <Button
+                                        type="button"
+                                        variant="ghost"
+                                        onClick={() => setCurrentStep(currentStep - 1)}
+                                        disabled={currentStep === 0}
+                                        >
+                                        Back
+                                        </Button>
+                                        <Button type="submit">
+                                            {currentStep === steps.length - 1 ? 'Save' : 'Save and Next'}
+                                        </Button>
+                                    </CardFooter>
+                                </form>
+                            </Form>
+                        </CardContent>
+                    </Card>
                 </CardContent>
             </Card>
         </main>

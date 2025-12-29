@@ -1,3 +1,4 @@
+
 'use client';
 
 import { cn } from '@/lib/utils';
@@ -8,6 +9,8 @@ import {
   FileText,
   CheckCircle,
   Icon,
+  MapPin,
+  Wallet,
 } from 'lucide-react';
 
 const iconMap: { [key: string]: React.ElementType } = {
@@ -16,6 +19,8 @@ const iconMap: { [key: string]: React.ElementType } = {
   file: File,
   'file-text': FileText,
   'check-circle': CheckCircle,
+  'map-pin': MapPin,
+  wallet: Wallet,
 };
 
 interface StepperProps {
