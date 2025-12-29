@@ -36,7 +36,7 @@ import {
     SelectValue,
   } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Info } from 'lucide-react';
@@ -48,6 +48,7 @@ const customerFormSchema = z.object({
     companyName: z.string().min(2, 'Company name must be at least 2 characters.'),
     displayName: z.string().min(2, 'Display name must be at least 2 characters.'),
     isGstRegistered: z.boolean().default(false),
+    gstin: z.string().optional(),
     pan: z.string().optional(),
     primaryContactName: z.string().min(2, 'Contact name is required.'),
     countryCode: z.string(),
@@ -58,6 +59,37 @@ const customerFormSchema = z.object({
   
 
 type CustomerFormValues = z.infer<typeof customerFormSchema>;
+
+function GstSection({ control }: { control: any }) {
+    const isGstRegistered = useWatch({
+        control,
+        name: 'isGstRegistered',
+    });
+
+    if (!isGstRegistered) {
+        return null;
+    }
+
+    return (
+        <FormField
+            control={control}
+            name="gstin"
+            render={({ field }) => (
+                <FormItem>
+                <FormLabel>GSTIN *</FormLabel>
+                <div className="relative">
+                    <FormControl>
+                        <Input {...field} placeholder="32" />
+                    </FormControl>
+                    <Info className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                </div>
+                <FormDescription>State will auto-pick from 1st 2 digits</FormDescription>
+                <FormMessage />
+                </FormItem>
+            )}
+        />
+    )
+}
 
 export default function NewCustomerPage() {
   const form = useForm<CustomerFormValues>({
@@ -197,6 +229,7 @@ export default function NewCustomerPage() {
                                 </FormItem>
                             )}
                         />
+                        <GstSection control={form.control} />
                         <FormField
                             control={form.control}
                             name="pan"
