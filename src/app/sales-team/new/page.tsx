@@ -65,9 +65,6 @@ export default function NewSalespersonPage() {
   const steps = [
     { title: 'Staff Information', icon: 'user' },
     { title: 'Employment Details', icon: 'briefcase' },
-    { title: 'Notes & Tags', icon: 'file' },
-    { title: 'Documents', icon: 'file-text' },
-    { title: 'Summary', icon: 'check-circle' },
   ];
 
   const form = useForm<StaffFormValues>({
