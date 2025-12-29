@@ -43,11 +43,12 @@ import {
 import { useState } from 'react';
 
 const navItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/commissions', label: 'Commissions', icon: DollarSign },
-  { href: '/customers', label: 'Customers', icon: Contact },
-  { href: '/inventory', label: 'Inventory', icon: Warehouse },
-  { href: '/orders', label: 'Orders', icon: ShoppingCart },
+    { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/orders', label: 'Orders', icon: ShoppingCart },
+    { href: '/customers', label: 'Customers', icon: Contact },
+    { href: '/inventory', label: 'Inventory', icon: Warehouse },
+    { href: '/sales-team', label: 'Sales Team', icon: Users },
+    { href: '/commissions', label: 'Commissions', icon: DollarSign },
 ];
 
 const salesNavItems = [
@@ -81,26 +82,10 @@ export function SidebarNav() {
                 >
                   <item.icon />
                   <span>{item.label}</span>
-                   {item.badge && (
-                    <Badge variant="secondary" className="ml-auto">
-                      {item.badge}
-                    </Badge>
-                  )}
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
           ))}
-           <SidebarMenuItem>
-                <Link href="/sales-team">
-                    <SidebarMenuButton
-                    isActive={pathname === '/sales-team'}
-                    tooltip={{ children: 'Sales Team' }}
-                    >
-                    <Users />
-                    <span>Sales Team</span>
-                    </SidebarMenuButton>
-                </Link>
-            </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
