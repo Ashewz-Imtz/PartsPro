@@ -43,6 +43,7 @@ import { useState } from 'react';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/commissions', label: 'Commissions', icon: DollarSign },
   { href: '/customers', label: 'Customers', icon: Contact },
   { href: '/inventory', label: 'Inventory', icon: Warehouse },
   { href: '/leads', label: 'Leads', icon: Briefcase, badge: '24' },
