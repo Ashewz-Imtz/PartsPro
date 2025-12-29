@@ -28,6 +28,7 @@ import { getSalespeople } from '@/lib/data';
 import type { Salesperson } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
+import Link from 'next/link';
 
 export default function SalesTeamPage() {
   const salespeople: Salesperson[] = getSalespeople();
@@ -48,9 +49,11 @@ export default function SalesTeamPage() {
                   Manage your sales team and their performance.
                 </CardDescription>
               </div>
-              <Button>
-                <PlusCircle className="mr-2 h-4 w-4" />
-                Add Salesperson
+              <Button asChild>
+                <Link href="/sales-team/new">
+                  <PlusCircle className="mr-2 h-4 w-4" />
+                  Add Salesperson
+                </Link>
               </Button>
             </CardHeader>
             <CardContent>
