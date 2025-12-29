@@ -30,6 +30,7 @@ import {
   FileBarChart,
   StickyNote,
   CreditCard,
+  Shield,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -43,6 +44,7 @@ import { useState } from 'react';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin', label: 'Admin', icon: Shield },
   { href: '/commissions', label: 'Commissions', icon: DollarSign },
   { href: '/customers', label: 'Customers', icon: Contact },
   { href: '/inventory', label: 'Inventory', icon: Warehouse },
